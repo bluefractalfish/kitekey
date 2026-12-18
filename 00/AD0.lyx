@@ -100,12 +100,15 @@ ABSTRACT
 \end_layout
 
 \begin_layout Subsubsection
-[number of tornados in US/canada each year]
+[most tornadoes occur outside human settlements]
 \end_layout
 
 \begin_layout Standard
-Sources: 
+most tornado path area is fields and forest, not towns. tornado counts track where people see damage, not where tornadoes occur.
+\end_layout
 
+\begin_layout Itemize
+us: approx. 1,225 tornadoes/yr (1991-2020 mean); 1,559 in 2025, preliminary (
 \begin_inset CommandInset href
 LatexCommand href
 name "NCEI 2025 annual tornado report"
@@ -114,11 +117,7 @@ literal "false"
 
 \end_inset
 
-.
-\end_layout
-
-\begin_layout Itemize
-us: 1,559 tornadoes in 2025 (preliminary), 127% of the 1991-2020 mean, i.e. approx. 1,225/yr (ncei annual report above).
+).
 \end_layout
 
 \begin_layout Itemize
@@ -140,7 +139,7 @@ literal "false"
 
 \end_inset
 
-); ntp estimates the true count at approx. 150/yr (
+); ntp estimates approx. 150/yr occur (
 \begin_inset CommandInset href
 LatexCommand href
 name "Sills et al. 2020"
@@ -153,94 +152,7 @@ literal "false"
 \end_layout
 
 \begin_layout Itemize
-point: confirmed counts track detection effort (population, roads, radar), not occurrence.
-\end_layout
-
-\begin_layout Subsubsection
-[number of tornados intersecting forested areas] 
-\end_layout
-
-\begin_layout Itemize
-us: no published count or fraction of tornadoes crossing forest. closest: forest was 35% of conus tornado damage area, 22,328 of 64,367 km2, 1995-2021, rising over time and concentrated in the southeast (
-\begin_inset CommandInset href
-LatexCommand href
-name "Munro et al. 2024"
-target "https://doi.org/10.1016/j.agrformet.2024.109987"
-literal "false"
-
-\end_inset
-
-). area, not count.
-\end_layout
-
-\begin_layout Itemize
-us, regional: 43% of indiana touchdowns 1950-2012 within 1 km of forest (
-\begin_inset CommandInset href
-LatexCommand href
-name "Kellner and Niyogi 2014"
-target "https://doi.org/10.1175/2013EI000548.1"
-literal "false"
-
-\end_inset
-
-); forest 86% of land cover inside the paths of the 31 may 1985 pennsylvania outbreak (
-\begin_inset CommandInset href
-LatexCommand href
-name "Dolney 2024"
-target "https://doi.org/10.1080/23754931.2024.2348597"
-literal "false"
-
-\end_inset
-
-).
-\end_layout
-
-\begin_layout Itemize
-russia: 770 of 1,763 known land tornadoes, 1900-2018 (approx. 44%), are known only from satellite-detected forest windthrow (
-\begin_inset CommandInset href
-LatexCommand href
-name "Chernokulsky et al. 2021"
-target "https://doi.org/10.3103/S1068373921020023"
-literal "false"
-
-\end_inset
-
-); 105 of 110 forest tracks found 2000-2014 had never been reported (
-\begin_inset CommandInset href
-LatexCommand href
-name "Shikhov and Chernokulsky 2018"
-target "https://doi.org/10.1016/j.rse.2017.10.002"
-literal "false"
-
-\end_inset
-
-).
-\end_layout
-
-\begin_layout Itemize
-canada: 231 previously unknown forest tornadoes, 1982-2020, found in satellite imagery (
-\begin_inset CommandInset href
-LatexCommand href
-name "Kunkel et al. 2023"
-target "https://doi.org/10.1175/JAMC-D-22-0070.1"
-literal "false"
-
-\end_inset
-
-); 2023: 42 of 86 tornadoes (49%) likely undocumented without ntp, 15 found by the satellite sweep of forest (
-\begin_inset CommandInset href
-LatexCommand href
-name "NTP 2023 summary"
-target "https://news.westernu.ca/2024/02/tornado-canada-2023/"
-literal "false"
-
-\end_inset
-
-).
-\end_layout
-
-\begin_layout Itemize
-computed here, method: 22,496 spc tornadoes, conus, 2007-2024 (
+computed here: 89.8% of 2007-2024 conus tornado swath area is undeveloped; developed land (nlcd 21-24) is 10.2%, and 5.4% without developed open space (
 \begin_inset CommandInset href
 LatexCommand href
 name "SPC severe weather GIS"
@@ -252,15 +164,6 @@ literal "false"
 , 
 \begin_inset CommandInset href
 LatexCommand href
-name "SPC database format"
-target "https://www.spc.noaa.gov/wcm/data/SPC_severe_database_description.pdf"
-literal "false"
-
-\end_inset
-
-); straight start-end segment x reported width (min 30 m), one row per whole track; land cover = nlcd map preceding each tornado year, 30 m (
-\begin_inset CommandInset href
-LatexCommand href
 name "Homer et al. 2020"
 target "https://doi.org/10.1016/j.isprsjprs.2020.02.019"
 literal "false"
@@ -270,13 +173,17 @@ literal "false"
 , 
 \begin_inset CommandInset href
 LatexCommand href
-name "MRLC data services"
-target "https://www.mrlc.gov/data-services-page"
+name "NLCD class legend"
+target "https://www.mrlc.gov/data/legends/national-land-cover-database-class-legend-and-description"
 literal "false"
 
 \end_inset
 
-); forest = nlcd 41/42/43, trees > 5 m and > 20% cover (
+).
+\end_layout
+
+\begin_layout Itemize
+computed here: 19.2% of tornadoes touch no developed pixel; 27.7% touch none outside developed open space (class 21: large-lot housing, parks, golf courses) (
 \begin_inset CommandInset href
 LatexCommand href
 name "NLCD class legend"
@@ -285,19 +192,20 @@ literal "false"
 
 \end_inset
 
-). [script ftf.py, not yet in repo]
-\end_layout
-
-\begin_layout Itemize
-computed here, counts: 57.8% of tornadoes have >= 1 forest pixel in the swath; 41.2% have >= 10% forest; 14.7% have >= 50% forest. with woody wetland (90): 62.5 / 46.7 / 20.7%. centreline only (width ignored): 55.1 / 40.7 / 14.7%.
-\end_layout
-
-\begin_layout Itemize
-computed here, area: forest = 32.1% of total swath area (16,910 of 52,633 km2) and 26.2% of path length; 2007-2021 subset 32.5%. agrees with 35% for 1995-2021, also from nlcd forest paired with the closest nlcd year (
+). path-overlay method as in (
 \begin_inset CommandInset href
 LatexCommand href
-name "Munro et al. 2024"
-target "https://doi.org/10.1016/j.agrformet.2024.109987"
+name "Ashley and Strader 2016"
+target "https://doi.org/10.1175/BAMS-D-15-00150.1"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Strader et al. 2015"
+target "https://doi.org/10.1002/met.1482"
 literal "false"
 
 \end_inset
@@ -306,143 +214,7 @@ literal "false"
 \end_layout
 
 \begin_layout Itemize
-computed here, regional: forest share of swath area al 52.6%, ms 44.4%, ga 43.1%, mo 40.2% vs ks 2.6%, ne 2.4%, co 1.2%. matches the southeastern rise in forest damage (
-\begin_inset CommandInset href
-LatexCommand href
-name "Munro et al. 2024"
-target "https://doi.org/10.1016/j.agrformet.2024.109987"
-literal "false"
-
-\end_inset
-
-) and the eastward shift of tornado activity (
-\begin_inset CommandInset href
-LatexCommand href
-name "Agee et al. 2016"
-target "https://doi.org/10.1175/JAMC-D-15-0342.1"
-literal "false"
-
-\end_inset
-
-, 
-\begin_inset CommandInset href
-LatexCommand href
-name "Gensini and Brooks 2018"
-target "https://doi.org/10.1038/s41612-018-0048-2"
-literal "false"
-
-\end_inset
-
-).
-\end_layout
-
-\begin_layout Itemize
-computed here, rating: share touching forest rises from 42.5% (ef0) to 98.9% (ef4) mostly because path length and width grow with rating (
-\begin_inset CommandInset href
-LatexCommand href
-name "Brooks 2004"
-target "https://doi.org/10.1175/1520-0434(2004)019%3C0310:OTROTP%3E2.0.CO;2"
-literal "false"
-
-\end_inset
-
-; medians here: ef0 0.67 mi x 50 yd, ef4 23.7 mi x 900 yd); forest share of area is steadier: ef0 22.8%, ef1-ef4 32-38%.
-\end_layout
-
-\begin_layout Itemize
-lower bound: only reported tornadoes are counted, and forest tornadoes are under-reported (
-\begin_inset CommandInset href
-LatexCommand href
-name "Kunkel et al. 2023"
-target "https://doi.org/10.1175/JAMC-D-22-0070.1"
-literal "false"
-
-\end_inset
-
-, 
-\begin_inset CommandInset href
-LatexCommand href
-name "Chernokulsky et al. 2021"
-target "https://doi.org/10.3103/S1068373921020023"
-literal "false"
-
-\end_inset
-
-, 
-\begin_inset CommandInset href
-LatexCommand href
-name "Potvin et al. 2019"
-target "https://repository.library.noaa.gov/view/noaa/25686"
-literal "false"
-
-\end_inset
-
-).
-\end_layout
-
-\begin_layout Itemize
-limits: width is the maximum path width over the whole track, so area is overstated; path length may include undamaged gaps up to 2 mi, and a track that changes direction is still stored as start and end points only (
-\begin_inset CommandInset href
-LatexCommand href
-name "NWS Directive 10-1605"
-target "https://www.weather.gov/media/directives/010_pdfs/pd01016005curr.pdf"
-literal "false"
-
-\end_inset
-
-); nlcd thematic accuracy (
-\begin_inset CommandInset href
-LatexCommand href
-name "Wickham et al. 2023"
-target "https://doi.org/10.1080/15481603.2023.2181143"
-literal "false"
-
-\end_inset
-
- [verify: level ii overall accuracy approx. 78-87% depending on agreement definition, from a search summary, full text not read]); land cover map 1-3 years older than the tornado.
-\end_layout
-
-\begin_layout Subsubsection
-[tornadoes with no anthropogenic damage]
-\end_layout
-
-\begin_layout Itemize
-no published estimate of tornadoes that crossed only farmland, grassland or forest.
-\end_layout
-
-\begin_layout Itemize
-proxy, ef-unknown: assigned when a tornado hits no ratable damage indicator (
-\begin_inset CommandInset href
-LatexCommand href
-name "NWS Directive 10-1605"
-target "https://www.weather.gov/media/directives/010_pdfs/pd01016005curr.pdf"
-literal "false"
-
-\end_inset
-
-); 606 us tornadoes, 8.1% of 2016-2021 (
-\begin_inset CommandInset href
-LatexCommand href
-name "Edwards et al. 2022"
-target "https://www.spc.noaa.gov/publications/edwards/oddities.pdf"
-literal "false"
-
-\end_inset
-
-). a floor: some no-damage tornadoes are still rated ef0 (
-\begin_inset CommandInset href
-LatexCommand href
-name "Edwards et al. 2021"
-target "https://doi.org/10.1175/JAMC-D-21-0058.1"
-literal "false"
-
-\end_inset
-
- [verify]).
-\end_layout
-
-\begin_layout Itemize
-proxy, damage records: 28% of us tornadoes 1950-1995 had zero or unknown damage (
+damage records: 28% of us tornadoes 1950-1995 had zero or unknown damage (
 \begin_inset CommandInset href
 LatexCommand href
 name "Simmons et al. 2013"
@@ -451,7 +223,7 @@ literal "false"
 
 \end_inset
 
-); 30.6% zero property damage in storm events data (
+); 30.6% had zero property damage in storm events data (
 \begin_inset CommandInset href
 LatexCommand href
 name "Diaz and Joseph 2019"
@@ -464,7 +236,7 @@ literal "false"
 \end_layout
 
 \begin_layout Itemize
-reporting: approx. 45% of central-us tornadoes reported; over 90% within 5 km of a city above 100k, under 70% at 20-25 km (
+reporting: approx. 45% of central-us tornadoes are reported; over 90% within 5 km of a city above 100k, under 70% at 20-25 km (
 \begin_inset CommandInset href
 LatexCommand href
 name "Potvin et al. 2019"
@@ -491,20 +263,323 @@ literal "false"
 
 \end_inset
 
-).
-\end_layout
-
-\begin_layout Itemize
-intensity: ef0 swaths hold the least developed land, 7.3% vs 19.9% for ef4 (
+); canada 2023: 42 of 86 tornadoes (49%) likely undocumented without ntp (
 \begin_inset CommandInset href
 LatexCommand href
-name "Strader et al. 2015"
-target "https://doi.org/10.1002/met.1482"
+name "NTP 2023 summary"
+target "https://news.westernu.ca/2024/02/tornado-canada-2023/"
 literal "false"
 
 \end_inset
 
-); radar-observed tornadoes run approx. 1.5 ef categories above their ratings because most miss well-built structures (
+). unreported tornadoes are mostly rural, so the undeveloped shares above are lower bounds.
+\end_layout
+
+\begin_layout Itemize
+caveat: developed land is not the same as ratable structures; farm buildings sit inside cropland pixels (
+\begin_inset CommandInset href
+LatexCommand href
+name "NLCD class legend"
+target "https://www.mrlc.gov/data/legends/national-land-cover-database-class-legend-and-description"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "McDonald and Mehta 2006"
+target "https://www.spc.noaa.gov/faq/tornado/ef-ttu.pdf"
+literal "false"
+
+\end_inset
+
+). next step: building footprints.
+\end_layout
+
+\begin_layout Subsubsection
+[trees are the main non-anthropogenic damage record]
+\end_layout
+
+\begin_layout Standard
+outside settlements, tornado damage is mostly damage to trees. forest is the largest land cover in tornado paths, and many rural tornadoes are known only from fallen trees.
+\end_layout
+
+\begin_layout Itemize
+computed here: forest (nlcd 41-43) is the largest land cover in 2007-2024 conus tornado swaths, 32.1% of swath area, ahead of cultivated crops 21.6%, pasture/hay 13.6% and developed land 10.2% (
+\begin_inset CommandInset href
+LatexCommand href
+name "SPC severe weather GIS"
+target "https://www.spc.noaa.gov/gis/svrgis/"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Homer et al. 2020"
+target "https://doi.org/10.1016/j.isprsjprs.2020.02.019"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "NLCD class legend"
+target "https://www.mrlc.gov/data/legends/national-land-cover-database-class-legend-and-description"
+literal "false"
+
+\end_inset
+
+). agrees with 35% of damage area, 1995-2021 (
+\begin_inset CommandInset href
+LatexCommand href
+name "Munro et al. 2024"
+target "https://doi.org/10.1016/j.agrformet.2024.109987"
+literal "false"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Itemize
+computed here: 57.8% of tornadoes cross forest; 41.2% have >= 10% forest in the swath; 14.7% are mostly forest. with woody wetland: 62.5 / 46.7 / 20.7%.
+\end_layout
+
+\begin_layout Itemize
+regional: forest share of swath area al 52.6%, ms 44.4%, ga 43.1%, mo 40.2% vs ks 2.6%, ne 2.4%; tornado activity is shifting east into forested states (
+\begin_inset CommandInset href
+LatexCommand href
+name "Munro et al. 2024"
+target "https://doi.org/10.1016/j.agrformet.2024.109987"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Agee et al. 2016"
+target "https://doi.org/10.1175/JAMC-D-15-0342.1"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Gensini and Brooks 2018"
+target "https://doi.org/10.1038/s41612-018-0048-2"
+literal "false"
+
+\end_inset
+
+). indiana: 43% of touchdowns 1950-2012 within 1 km of forest (
+\begin_inset CommandInset href
+LatexCommand href
+name "Kellner and Niyogi 2014"
+target "https://doi.org/10.1175/2013EI000548.1"
+literal "false"
+
+\end_inset
+
+); pennsylvania, 31 may 1985 outbreak: forest 86% of land cover in the paths (
+\begin_inset CommandInset href
+LatexCommand href
+name "Dolney 2024"
+target "https://doi.org/10.1080/23754931.2024.2348597"
+literal "false"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Itemize
+floor for tree exposure: nlcd forest needs trees > 5 m over > 20% of a 30 m pixel (
+\begin_inset CommandInset href
+LatexCommand href
+name "NLCD class legend"
+target "https://www.mrlc.gov/data/legends/national-land-cover-database-class-legend-and-description"
+literal "false"
+
+\end_inset
+
+); windbreaks, riparian strips and farmstead trees inside crop and pasture pixels are not counted.
+\end_layout
+
+\begin_layout Itemize
+tornadoes known only from trees: russia, 770 of 1,763 known land tornadoes 1900-2018 (approx. 44%) found only as forest windthrow in satellite imagery (
+\begin_inset CommandInset href
+LatexCommand href
+name "Chernokulsky et al. 2021"
+target "https://doi.org/10.3103/S1068373921020023"
+literal "false"
+
+\end_inset
+
+); 105 of 110 forest tracks 2000-2014 never reported (
+\begin_inset CommandInset href
+LatexCommand href
+name "Shikhov and Chernokulsky 2018"
+target "https://doi.org/10.1016/j.rse.2017.10.002"
+literal "false"
+
+\end_inset
+
+); canada, 231 previously unknown forest tornadoes 1982-2020 (
+\begin_inset CommandInset href
+LatexCommand href
+name "Kunkel et al. 2023"
+target "https://doi.org/10.1175/JAMC-D-22-0070.1"
+literal "false"
+
+\end_inset
+
+) and 15 in 2023 from the satellite sweep of forest (
+\begin_inset CommandInset href
+LatexCommand href
+name "NTP 2023 summary"
+target "https://news.westernu.ca/2024/02/tornado-canada-2023/"
+literal "false"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Itemize
+default rural marker: where no structures are hit, nws surveys use broken branches >= 3 in to set path width (
+\begin_inset CommandInset href
+LatexCommand href
+name "NWS Directive 10-1605"
+target "https://www.weather.gov/media/directives/010_pdfs/pd01016005curr.pdf"
+literal "false"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Itemize
+method: spc tracks as straight start-end segments x reported max width (min 30 m) (
+\begin_inset CommandInset href
+LatexCommand href
+name "SPC database format"
+target "https://www.spc.noaa.gov/wcm/data/SPC_severe_database_description.pdf"
+literal "false"
+
+\end_inset
+
+); nlcd map preceding each tornado year, 30 m (
+\begin_inset CommandInset href
+LatexCommand href
+name "MRLC data services"
+target "https://www.mrlc.gov/data-services-page"
+literal "false"
+
+\end_inset
+
+). limits: max width overstates area; tracks can include undamaged gaps up to 2 mi (
+\begin_inset CommandInset href
+LatexCommand href
+name "NWS Directive 10-1605"
+target "https://www.weather.gov/media/directives/010_pdfs/pd01016005curr.pdf"
+literal "false"
+
+\end_inset
+
+); nlcd accuracy (
+\begin_inset CommandInset href
+LatexCommand href
+name "Wickham et al. 2023"
+target "https://doi.org/10.1080/15481603.2023.2181143"
+literal "false"
+
+\end_inset
+
+ [verify]); reported tornadoes only. [script ftf.py, not yet in repo]
+\end_layout
+
+\begin_layout Subsubsection
+[the ef scale is biased toward structural damage]
+\end_layout
+
+\begin_layout Standard
+the ef scale rates a tornado by the worst damage to its damage indicators, and almost all indicators are buildings. in fields and forest there is little to rate, and tree damage cannot rate high, so rural tornado intensity is systematically underestimated. this is the limitation the kite method addresses.
+\end_layout
+
+\begin_layout Itemize
+26 of 28 ef damage indicators are buildings, towers or poles; two are trees, di 27 hardwood and di 28 softwood (
+\begin_inset CommandInset href
+LatexCommand href
+name "McDonald and Mehta 2006"
+target "https://www.spc.noaa.gov/faq/tornado/ef-ttu.pdf"
+literal "false"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Itemize
+tree damage saturates low: expected winds for uprooting (91 mph hardwood, 87 mph softwood) and trunk snapping (110, 104 mph) all fall in ef1 (86-110 mph); only debarking reaches ef3 for hardwood (143 mph) or ef2 for softwood (131 mph) (
+\begin_inset CommandInset href
+LatexCommand href
+name "McDonald and Mehta 2006"
+target "https://www.spc.noaa.gov/faq/tornado/ef-ttu.pdf"
+literal "false"
+
+\end_inset
+
+). at expected values, a stand of uprooted or snapped trees supports ef1 whatever wind felled it. in practice tree-based ratings top out near ef2 (
+\begin_inset CommandInset href
+LatexCommand href
+name "Kunkel et al. 2023"
+target "https://doi.org/10.1175/JAMC-D-22-0070.1"
+literal "false"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Itemize
+no indicator, no rating: ef-unknown is assigned when no ratable indicator is hit (
+\begin_inset CommandInset href
+LatexCommand href
+name "NWS Directive 10-1605"
+target "https://www.weather.gov/media/directives/010_pdfs/pd01016005curr.pdf"
+literal "false"
+
+\end_inset
+
+); 8.1% of us tornadoes, 2016-2021 (
+\begin_inset CommandInset href
+LatexCommand href
+name "Edwards et al. 2022"
+target "https://www.spc.noaa.gov/publications/edwards/oddities.pdf"
+literal "false"
+
+\end_inset
+
+). computed here: 57.6% of ef-u tornadoes touch no developed land. some no-damage tornadoes are still rated ef0 (
+\begin_inset CommandInset href
+LatexCommand href
+name "Edwards et al. 2021"
+target "https://doi.org/10.1175/JAMC-D-21-0058.1"
+literal "false"
+
+\end_inset
+
+ [verify]).
+\end_layout
+
+\begin_layout Itemize
+underrating: radar-observed tornadoes run approx. 1.5 ef categories above their ratings because most miss well-built structures (
 \begin_inset CommandInset href
 LatexCommand href
 name "Wurman et al. 2021"
@@ -513,7 +588,7 @@ literal "false"
 
 \end_inset
 
-); approx. 3x more tornadoes capable of ef2+ than rated ef2+ (
+); approx. 3x more tornadoes are capable of ef2+ than are rated ef2+ (
 \begin_inset CommandInset href
 LatexCommand href
 name "Potvin et al. 2022"
@@ -544,91 +619,11 @@ literal "false"
 \end_layout
 
 \begin_layout Itemize
-computed here, proxy: 19.2% of 2007-2024 conus tornadoes have no nlcd developed pixel (21-24) touching the swath; 27.7% have none of 22-24 (developed open space excluded). path-overlay exposure method as in (
-\begin_inset CommandInset href
-LatexCommand href
-name "Ashley and Strader 2016"
-target "https://doi.org/10.1175/BAMS-D-15-00150.1"
-literal "false"
-
-\end_inset
-
-, 
-\begin_inset CommandInset href
-LatexCommand href
-name "Strader et al. 2015"
-target "https://doi.org/10.1002/met.1482"
-literal "false"
-
-\end_inset
-
-).
+consequence: rural ratings are lower bounds, so climatologies, risk estimates and wind-field studies built on ef ratings inherit the structural bias.
 \end_layout
 
 \begin_layout Itemize
-computed here, ef-u: 57.6% of ef-u tornadoes touch no developed land and only 6.0% of their swath area is forest; mostly short plains tracks, consistent with ef-u meaning little or no damage evidence (
-\begin_inset CommandInset href
-LatexCommand href
-name "NWS Directive 10-1605"
-target "https://www.weather.gov/media/directives/010_pdfs/pd01016005curr.pdf"
-literal "false"
-
-\end_inset
-
-, 
-\begin_inset CommandInset href
-LatexCommand href
-name "Edwards et al. 2022"
-target "https://www.spc.noaa.gov/publications/edwards/oddities.pdf"
-literal "false"
-
-\end_inset
-
-). where no structures are hit, nws uses broken branches >= 3 in as the width marker (
-\begin_inset CommandInset href
-LatexCommand href
-name "NWS Directive 10-1605"
-target "https://www.weather.gov/media/directives/010_pdfs/pd01016005curr.pdf"
-literal "false"
-
-\end_inset
-
-): trees are the default rural damage record.
-\end_layout
-
-\begin_layout Itemize
-computed here, rating: mean per-tornado developed share falls with rating (ef0 18.6%, ef1 18.9%, ef2 15.2%, ef3 13.7%, ef4 12.0%). not comparable with the 7.3% vs 19.9% above until strader's metric is confirmed (
-\begin_inset CommandInset href
-LatexCommand href
-name "Strader et al. 2015"
-target "https://doi.org/10.1002/met.1482"
-literal "false"
-
-\end_inset
-
- [verify: ef damage contours within surveyed paths, or tornado ratings]).
-\end_layout
-
-\begin_layout Itemize
-caveat: class 21 includes roads and large-lot housing (
-\begin_inset CommandInset href
-LatexCommand href
-name "NLCD class legend"
-target "https://www.mrlc.gov/data/legends/national-land-cover-database-class-legend-and-description"
-literal "false"
-
-\end_inset
-
-); farm buildings can sit inside cropland pixels; developed land is not the same as ratable damage indicators (
-\begin_inset CommandInset href
-LatexCommand href
-name "McDonald and Mehta 2006"
-target "https://www.spc.noaa.gov/faq/tornado/ef-ttu.pdf"
-literal "false"
-
-\end_inset
-
-). next step: building footprints.
+what the ef scale discards: it keeps only the worst damage; fall direction, failure mode and the spatial pattern of every fallen tree carry wind information (next sections).
 \end_layout
 
 \begin_layout Subsubsection
