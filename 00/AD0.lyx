@@ -140,7 +140,7 @@ literal "false"
 
 \end_inset
 
- [verify total]); ntp estimates the true count at approx. 150/yr (
+); ntp estimates the true count at approx. 150/yr (
 \begin_inset CommandInset href
 LatexCommand href
 name "Sills et al. 2020"
@@ -165,7 +165,7 @@ us: no published count or fraction of tornadoes crossing forest. closest: forest
 \begin_inset CommandInset href
 LatexCommand href
 name "Munro et al. 2024"
-target "https://research.fs.usda.gov/treesearch/69581"
+target "https://doi.org/10.1016/j.agrformet.2024.109987"
 literal "false"
 
 \end_inset
@@ -200,7 +200,7 @@ russia: 770 of 1,763 known land tornadoes, 1900-2018 (approx. 44%), are known on
 \begin_inset CommandInset href
 LatexCommand href
 name "Chernokulsky et al. 2021"
-target "https://www.researchgate.net/publication/352728462"
+target "https://doi.org/10.3103/S1068373921020023"
 literal "false"
 
 \end_inset
@@ -886,7 +886,7 @@ literal "false"
 , 
 \begin_inset CommandInset href
 LatexCommand href
-name "Reder et al. 2024"
+name "Reder et al. 2025"
 target "https://doi.org/10.1016/j.foreco.2024.122411"
 literal "false"
 
@@ -942,7 +942,7 @@ literal "false"
 
 \begin_inset CommandInset href
 LatexCommand href
-name "Reder et al. 2024"
+name "Reder et al. 2025"
 target "https://doi.org/10.1016/j.foreco.2024.122411"
 literal "false"
 
