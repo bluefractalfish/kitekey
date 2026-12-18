@@ -1,0 +1,1547 @@
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\use_default_options true
+\maintain_unincluded_children no
+\language american
+\language_package default
+\inputencoding utf8
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement class
+\float_alignment class
+\paperfontsize default
+\use_hyperref false
+\papersize default
+\use_geometry false
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification default
+\crossref_package refstyle
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\backgroundcolor none
+\fontcolor none
+\notefontcolor lightgray
+\boxbgcolor red
+\table_border_color default
+\table_odd_row_color default
+\table_even_row_color default
+\table_alt_row_colors_start 1
+\index Index
+\shortcut idx
+\color #83a598
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content true
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\docbook_mathml_version 0
+\end_header
+
+\begin_body
+
+\begin_layout Subsection
+ABSTRACT
+\end_layout
+
+\begin_layout Subsubsection
+[number of tornados in US/canada each year]
+\end_layout
+
+\begin_layout Paragraph
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+https://www.ncei.noaa.gov/access/monitoring/monthly-report/tornadoes/202513
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+us: 1,559 tornadoes in 2025 (preliminary), 127% of the 1991-2020 mean, i.e. approx. 1,225/yr (ncei annual report above).
+\end_layout
+
+\begin_layout Itemize
+canada: approx. 65/yr confirmed (1991-2020 mean); ntp estimates the true count at approx. 150/yr 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+https://uwo.ca/ntp/docs/TornadoFactSheet_Canada.pdf
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+point: confirmed counts track detection effort (population, roads, radar), not occurrence.
+\end_layout
+
+\begin_layout Subsubsection
+[number of tornados intersecting forested areas] 
+\end_layout
+
+\begin_layout Itemize
+no national figure found [verify]. compute it: intersect spc tornado tracks (1950-2024) with forest land cover (nlcd classes 41/42/43 in the us; canada land cover); report % of tracks and % of path length in forest 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+https://www.spc.noaa.gov/gis/svrgis/
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+canada: many ntp detections are forest tracks found only by satellite or aerial survey [verify share].
+\end_layout
+
+\begin_layout Subsubsection
+[ established methods of estimating windspeeds in non anthropogenic areas] 
+\end_layout
+
+\begin_layout Itemize
+ef scale: tree damage indicators (hardwood, softwood) span wide wind ranges and top out at moderate ratings, so forest tornadoes are rated low by construction [verify, cite].
+\end_layout
+
+\begin_layout Itemize
+cef scale (canada, 2013) and international fujita scale (essl, 2023) refine vegetation indicators.
+\end_layout
+
+\begin_layout Itemize
+treefall-pattern inversion: fit a vortex model (rankine-type core, radial inflow, translation) to observed fall vectors; holland et al. 2006, beck and dotzek 2010, karstens et al. 2013, lombardo et al. 2015, rhee and lombardo 2018 [check refs].
+\end_layout
+
+\begin_layout Itemize
+radar: samples aloft, beam height grows with range; misses the near-surface layer.
+\end_layout
+
+\begin_layout Itemize
+satellite track mapping: extent and width, not intensity.
+\end_layout
+
+\begin_layout Subsubsection
+[using treefall as a proxy pattern for tornado damages] 
+\end_layout
+
+\begin_layout Paragraph
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+https://doi.org/10.3390/rs18010141
+\end_layout
+
+\end_inset
+
+
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+https://journals.ametsoc.org/view/journals/apme/52/5/jamc-d-12-0206.1.xml
+\end_layout
+
+\end_inset
+
+
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+https://www.sciencedirect.com/science/article/abs/pii/S0167610514002657?via%3Dihub
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+each fallen tree records local wind direction at failure and a lower bound on wind speed (critical speed for species, size, failure mode).
+\end_layout
+
+\begin_layout Itemize
+the pattern (convergence, cross-track asymmetry, swath width) constrains vortex parameters: tangential/radial ratio, translation speed, core radius, near-surface peak wind.
+\end_layout
+
+\begin_layout Itemize
+bottleneck: inversion needs thousands of directed per-tree vectors per track; manual digitizing does not scale.
+\end_layout
+
+\begin_layout Subsubsection
+[draft abstract]
+\end_layout
+
+\begin_layout Standard
+Tornadoes over forests are under-counted and under-rated because damage indicators are mostly structures. Fallen-tree patterns encode the near-surface wind field, but extracting per-tree fall vectors from imagery is manual or yields undirected stems (direction modulo 180 deg). We introduce a four-landmark kite annotation (base, tip, left and right crown edge) and the TreeAngle annotation tool, and train a keypoint model (KiteKey) on multispectral UAV imagery of [n] trees from [k] tornadoes. We propose a measurement-space score that normalizes base, azimuth, length and width errors by inter-annotator tolerance, and show it ranks models in closer agreement with downstream fall-field error than OKS, PCK or PMP. KiteKey reaches [x] AP, [y] deg median azimuth error and [z]% length error, and recovers failure mode and crown condition at [f1] macro-F1.
+\end_layout
+
+\begin_layout Subsection
+INTRODUCTION 
+\end_layout
+
+\begin_layout Subsubsection
+[high windspeeds in near-surface regimes]
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+https://www.nature.com/articles/s43247-023-00716-6
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+peak damaging winds occur in the lowest tens of metres, below what radar resolves near the vortex [cite link above].
+\end_layout
+
+\begin_layout Itemize
+near-surface intensity is inferred from damage; in forests the only damage indicators are trees.
+\end_layout
+
+\begin_layout Subsubsection
+[using treefall patterns for near-surface wind estimates] 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+https://www.sciencedirect.com/science/article/abs/pii/S0167610518303271
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+inversion methods exist (see abstract list) but need directed per-tree vectors over entire tracks.
+\end_layout
+
+\begin_layout Itemize
+current practice: manual vectors from field or aerial survey; small samples, annotator-dependent, slow.
+\end_layout
+
+\begin_layout Subsubsection
+[gap and contributions]
+\end_layout
+
+\begin_layout Itemize
+gap: automated methods output masks or lines (direction modulo 180 deg) or area damage maps; none give a directed vector plus size plus condition per tree.
+\end_layout
+
+\begin_layout Itemize
+c1: kite annotation (4 landmarks, visibility, damage attributes) and the open-source TreeAngle QGIS tool.
+\end_layout
+
+\begin_layout Itemize
+c2: multispectral uav dataset, [n] trees, tree-disjoint geographic splits.
+\end_layout
+
+\begin_layout Itemize
+c3: KiteKey keypoint model: detection, directed azimuth, fallen length, crown width, damage attributes.
+\end_layout
+
+\begin_layout Itemize
+c4: measurement-space evaluation score with tolerances calibrated from inter-annotator agreement, validated against OKS, PCK, PMP.
+\end_layout
+
+\begin_layout Subsection
+EXISTING METHODS
+\end_layout
+
+\begin_layout Subsubsection
+[segmentation,
+ stem based fall direction] 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+https://doi.org/10.1016/j.jweia.2020.104399
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subparagraph
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+https://www.mdpi.com/2072-4292/14/1/75
+\end_layout
+
+\end_inset
+
+
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+https://doi.org/10.1175/AIES-D-23-0062.1
+\end_layout
+
+\end_inset
+
+
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+https://doi.org/10.3390/rs16071130
+\end_layout
+
+\end_inset
+
+
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+https://doi.org/10.3390/rs18010141
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+segment fallen stems, then fit a line or skeleton; azimuth only modulo 180 deg unless the root plate or crown is detected separately.
+\end_layout
+
+\begin_layout Itemize
+crossing or stacked stems merge into one mask; no crown width or condition.
+\end_layout
+
+\begin_layout Subsubsection
+[damage mapping and individual tree detection] 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+https://doi.org/10.3390/rs13081530
+\end_layout
+
+\end_inset
+
+
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+https://doi.org/10.5194/bg-18-6517-2021
+\end_layout
+
+\end_inset
+
+
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+https://doi.org/10.5194/isprs-annals-V-3-2022-455-2022
+\end_layout
+
+\end_inset
+
+
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+https://www.sciencedirect.com/science/article/pii/S0378112724007230?via%3Dihub
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+area-level windthrow mapping (change detection, canopy height or lidar differencing, satellite indices): extent and severity, no per-tree direction.
+\end_layout
+
+\begin_layout Itemize
+individual tree detection and crown delineation assume standing trees (apex, compact crown); fallen trees break both assumptions.
+\end_layout
+
+\begin_layout Subsubsection
+[fall vectors and geometric precedents for KiteKey] 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+https://doi.org/10.1175/JAMC-D-12-0206.1
+\end_layout
+
+\end_inset
+
+
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+https://patents.google.com/patent/CN117765466A/en
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+2-point vectors (base, tip): direction and length; no width; base/tip confusion when the root plate is hidden.
+\end_layout
+
+\begin_layout Itemize
+oriented bounding boxes: axial direction and width; no base/tip.
+\end_layout
+
+\begin_layout Itemize
+kite: 2-point vector plus a crown cross-axis. the crown side breaks base/tip symmetry, giving directed azimuth, length, width and kite area in coco keypoint format.
+\end_layout
+
+\begin_layout Itemize
+cn117765466a: [summarize claims; not verified here].
+\end_layout
+
+\begin_layout Itemize
+table idea: method family vs. detect / directed azimuth / length / width / attributes / per-tree.
+\end_layout
+
+\begin_layout Subsection
+DATA COLLECTION 
+\end_layout
+
+\begin_layout Subsubsection
+[underreporting in rural/forrested areas] 
+\end_layout
+
+\begin_layout Itemize
+report density scales with population and road access (population bias) [cite].
+\end_layout
+
+\begin_layout Itemize
+forested tracks lack structural indicators and receive shorter or no damage surveys.
+\end_layout
+
+\begin_layout Itemize
+canada: approx. 65 confirmed/yr vs approx. 150 estimated (ntp fact sheet).
+\end_layout
+
+\begin_layout Subsubsection
+[aerial based imagery solving underreporting]
+\end_layout
+
+\begin_layout Itemize
+satellite (sentinel-2 10 m, planetscope approx. 3 m): track detection, not single trees.
+\end_layout
+
+\begin_layout Itemize
+aerial survey imagery and uav (cm-scale gsd): individual stems resolvable, enabling per-tree vectors.
+\end_layout
+
+\begin_layout Itemize
+state the gsd needed for a stem to span several pixels across; justify flight altitude with it.
+\end_layout
+
+\begin_layout Subsubsection
+[multispectral uav imaging] 
+\end_layout
+
+\begin_layout Itemize
+sensor [model], bands [list], altitude [m], gsd [cm], overlap [%], days post-event [d], sites [tornado ids, ratings, forest types].
+\end_layout
+
+\begin_layout Itemize
+red-edge and nir separate live foliage, dead foliage, bare wood and litter; supports health and branch-loss labels and stem contrast.
+\end_layout
+
+\begin_layout Itemize
+TreeAngle exports per-band geotiffs (native values) and rgb pngs on the same crop grid; band choice is an ablation.
+\end_layout
+
+\begin_layout Subsubsection
+[problems with orthomosaic v raw images for geometric analysis?] 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+https://arxiv.org/html/2509.12400v2
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+orthomosaic: georeferenced and metric; azimuth and length measured directly in a projected crs.
+\end_layout
+
+\begin_layout Itemize
+orthomosaic problems: dsm-driven warping and ghosting of prostrate stems, seamlines cutting trees, blending blur.
+\end_layout
+
+\begin_layout Itemize
+raw frames: no seam or warp artifacts, finest detail; but perspective, variable gsd, and landmarks need camera pose plus a ground model to reach map coordinates.
+\end_layout
+
+\begin_layout Itemize
+test: re-annotate a subset on raw frames, project to the map, measure ortho-induced azimuth and length error.
+\end_layout
+
+\begin_layout Itemize
+decision for this paper: [ortho / raw], with justification.
+\end_layout
+
+\begin_layout Subsection
+ANNOTATION 
+\end_layout
+
+\begin_layout Itemize
+tool: TreeAngle (QGIS plugin). per tree, four landmarks in order: base (root collar or trunk break), tip (farthest stem point), left and right crown edge (widest crown extent; left is left when looking from base to tip).
+\end_layout
+
+\begin_layout Itemize
+visibility per landmark: 0 missing, 1 placed but obscured, 2 visible. partial trees need a detection box; box-only trees allowed.
+\end_layout
+
+\begin_layout Itemize
+derived per tree: length 
+\begin_inset Formula $H=\|T-B\|$
+\end_inset
+
+, width 
+\begin_inset Formula $W=\|R-L\|$
+\end_inset
+
+, azimuth 
+\begin_inset Formula $\theta$
+\end_inset
+
+ (bearing base to tip, deg clockwise from grid north), wind-from direction 
+\begin_inset Formula $\theta+180^{\circ}$
+\end_inset
+
+, kite area.
+\end_layout
+
+\begin_layout Itemize
+attributes per tree: failure mode (uprooted, basal / mid-trunk / upper-trunk snap, crown break, thrown, manually moved), branch loss, intactness, health, root plate visible, tree type, exposure, ground type, annotator confidence.
+\end_layout
+
+\begin_layout Itemize
+guidelines: [rules for crossing stems, piles, partial crowns, detached tops, root plates].
+\end_layout
+
+\begin_layout Itemize
+inter-annotator subset: [n] trees x [k] annotators; gives per-component tolerances for the metric.
+\end_layout
+
+\begin_layout Itemize
+export: [576] px crops, 90/180/270 deg rotations (train only), tree-disjoint geographic splits 70/20/10 with a 10% halo, coco keypoint json; roboflow review round-trip back to the map.
+\end_layout
+
+\begin_layout Itemize
+stats table: trees, images, class counts, visibility rates, length and width distributions.
+\end_layout
+
+\begin_layout Subsection
+TRAINING 
+\end_layout
+
+\begin_layout Itemize
+model: [yolo-pose / rtmpose / vitpose / other]; bottom-up suits dense piles, top-down needs a detector first.
+\end_layout
+
+\begin_layout Itemize
+input: rgb vs multispectral (band ablation); crop [576] px; gsd fixed or varied.
+\end_layout
+
+\begin_layout Itemize
+keypoint sigmas in the oks loss: set from inter-annotator spread, not coco defaults.
+\end_layout
+
+\begin_layout Itemize
+augmentation: 90 deg rotations preserve labels; mirror flips must swap left and right (flip index), because left/right is defined relative to base to tip.
+\end_layout
+
+\begin_layout Itemize
+splits: tree-disjoint geographic; no tree or halo shared across splits.
+\end_layout
+
+\begin_layout Itemize
+baselines on the same splits: axis-aligned box detector, oriented box detector, 2-point (base, tip) keypoint model, segmentation plus line fit.
+\end_layout
+
+\begin_layout Itemize
+ablations: kite vs 2-point; with and without obscured (v=1) points; band sets; sigma choice.
+\end_layout
+
+\begin_layout Itemize
+hyperparameters table: epochs, learning rate, batch, image size, hardware, seeds.
+\end_layout
+
+\begin_layout Subsection
+BENCHMARKS 
+\end_layout
+
+\begin_layout Standard
+did it detect the tree 
+\end_layout
+
+\begin_layout Standard
+did it recover fall direction 
+\end_layout
+
+\begin_layout Standard
+did it recover height,
+ width,
+ crown area 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+FIX: height is fallen-segment length when the base is a trunk break; crown area is not recoverable from four points (the kite undercuts the crown). rename to length, width, kite area.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+detect: 
+\begin_inset Formula $\text{AP}_{S}$
+\end_inset
+
+ (matched by S); box AP including box-only trees.
+\end_layout
+
+\begin_layout Itemize
+direction: median 
+\begin_inset Formula $\Delta\theta$
+\end_inset
+
+, base/tip flip rate (
+\begin_inset Formula $\Delta\theta>90^{\circ}$
+\end_inset
+
+), map-level angular error.
+\end_layout
+
+\begin_layout Itemize
+size: median 
+\begin_inset Formula $|\ln(H^{*}/H)|$
+\end_inset
+
+, 
+\begin_inset Formula $|\ln(W^{*}/W)|$
+\end_inset
+
+, base error [m].
+\end_layout
+
+\begin_layout Itemize
+attributes on matched trees: macro-F1 (failure mode, nominal), quadratic-weighted kappa (branch loss, intactness, health, ordinal).
+\end_layout
+
+\begin_layout Subsubsection
+[classical metrics] 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+https://www.emergentmind.com/topics/keypoint-based-evaluation-metrics
+\end_layout
+
+\end_inset
+
+
+\begin_inset Newline newline
+\end_inset
+
+The traditional metrics for evaluating keypoint detection include Repeatability,
+ Average Precision (AP),
+ mean Average Precision (mAP),
+ and localized error.
+ Repeatability measures the fraction of keypoints consistently detected across a variety of views and transforms within a pixel tolerance 
+\begin_inset Formula $\tau$
+\end_inset
+
+.
+ Average Precision is given as:
+ 
+\begin_inset Formula 
+\[
+AP=\frac{1}{P}\sum_{k:y_{k}=+1}\text{precision}@k
+\]
+
+\end_inset
+
+where 
+\end_layout
+
+\begin_layout Standard
+where 
+\begin_inset Formula $P$
+\end_inset
+
+ is the number of ground-truth trees, 
+\begin_inset Formula $y_{k}=+1$
+\end_inset
+
+ if the 
+\begin_inset Formula $k$
+\end_inset
+
+-th prediction ranked by confidence is a true positive, and precision@
+\begin_inset Formula $k$
+\end_inset
+
+ is the fraction of true positives in the top 
+\begin_inset Formula $k$
+\end_inset
+
+. A true positive needs a match rule: similarity (box IoU, OKS or S) at or above a threshold 
+\begin_inset Formula $t$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+FIX: repeatability is an interest-point metric (feature matching under viewpoint change); it does not apply to semantic keypoints. drop it.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+FIX: body text sits inside subsubsection (heading) layouts via newline insets here and in the next three sections; it renders as heading text and enters the toc. move body text into standard paragraphs.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsubsection
+OKS 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+https://link.springer.com/chapter/10.1007/978-3-319-10602-1_48
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset Newline newline
+\end_inset
+
+OKS is the standard evaluation criterion used to evaluate performance on human pose estimation to measure overall performance of all keypoints.
+ Object Keypoint Similarity taks the scale variant similarity between prediction (
+\begin_inset Formula $p_{i}$
+\end_inset
+
+) and ground truth (
+\begin_inset Formula $g_{i}$
+\end_inset
+
+) to score one predicted landmark on one tree,
+ defined by:
+ 
+\begin_inset Formula 
+\[
+KS_{i}=\exp(\frac{||p_{i}-g_{i}||^{2}}{2\cdot s^{2}\cdot k^{2}_{i}})
+\]
+
+\end_inset
+
+
+\begin_inset Newline newline
+\end_inset
+
+where 
+\begin_inset Formula $s$
+\end_inset
+
+ is the scale of the entire object (
+\begin_inset Formula $s:=\sqrt{A}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $A$
+\end_inset
+
+ ground truth area of object area ) and 
+\begin_inset Formula $k_{i}$
+\end_inset
+
+ is is a dimensionless tolerance that standardizes deviation for each measured feature.
+ Notice that OKS normalizes the keypoint similarity by the same 
+\begin_inset Formula $s$
+\end_inset
+
+ for each feature,
+ giving a value that is specific to the kite/tree and not each individual landmark feature.
+ It then averages these scores across the trees labeled landmarks:
+ 
+\begin_inset Newline newline
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\text{OKS}=\frac{\sum_{i}KS_{i}\cdot\sigma(v_{i}>0)}{\sum_{i}\sigma(v_{i}>0)}:
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $\sigma(v_{i}>0)$
+\end_inset
+
+ is a binary indicator function equal to::
+ 1 if 
+\begin_inset Formula $i$
+\end_inset
+
+-th keypoint is visible and annotated in the iamage.
+ 
+\begin_inset Newline newline
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+FIX: exponent needs a minus sign; as written the score grows with error. corrected form below.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+FIX: oks is scale-normalized (scale-invariant), not scale variant.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+FIX: write the indicator as delta or bold 1, not sigma (coco uses sigma_i for per-keypoint spread, k_i = 2 sigma_i). v>0 means labeled (visible or obscured), not visible. add: 0 otherwise.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+FIX: define A as the kite polygon area (geometry.py).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Formula 
+\begin{align*}
+KS_{i} & =\exp\left(-\frac{\|p_{i}-g_{i}\|^{2}}{2s^{2}k_{i}^{2}}\right),\qquad\text{OKS}=\frac{\sum_{i}KS_{i}\,\delta(v_{i}>0)}{\sum_{i}\delta(v_{i}>0)}
+\end{align*}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsubsection
+[shape bias of OKS on fallen trees]
+\end_layout
+
+\begin_layout Standard
+For a kite 
+\begin_inset Formula $s^{2}=A=\tfrac{1}{2}HW$
+\end_inset
+
+. A small azimuth error moves the tip by 
+\begin_inset Formula $d_{T}\approx H\,\Delta\theta$
+\end_inset
+
+, so
+\begin_inset Formula 
+\[
+\frac{d_{T}^{2}}{s^{2}}=2\,\frac{H}{W}\,\Delta\theta^{2}
+\]
+\end_inset
+
+The same azimuth error is penalized 3x harder on a 30 x 5 m conifer (H/W = 6) than on a 15 x 7.5 m broadleaf (H/W = 2): direction scoring is confounded with tree shape and tree type. Normalizing tip error by H removes it: 
+\begin_inset Formula $d_{T}/H\approx\Delta\theta$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsubsection
+[Percentage of Measured Phenotype] 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+https://doi.org/10.24963/ijcai.2024/816
+\end_layout
+
+\end_inset
+
+
+\begin_inset Newline newline
+\end_inset
+
+
+\begin_inset Newline newline
+\end_inset
+
+Liu et al found that measuring keypoint predictions against the specific anatomical landmark,
+ normalizing by size of the feature,
+ yielded on average fewer downstream measurment errors when compared against conventional evaluation metrics such as Object Keypoint Similarity (OKS) or Percentage of Correct Keypoints (PCK).
+ 
+\begin_inset Newline newline
+\end_inset
+
+The PMP uses the shortest relevant anatomical measurment associated with each landmark to evaluate how often a particular landmark was placed close enough relative to the feature it measured.
+ They use the shortest relevant anatomical measurment associated with each landmark on each sample 
+\begin_inset Formula $n$
+\end_inset
+
+ to divide the point error by that length/measurement.
+ This ground truth measurement is given by:
+ 
+\begin_inset Formula $D_{i,n}$
+\end_inset
+
+ for landmark 
+\begin_inset Formula $i$
+\end_inset
+
+ on sample 
+\begin_inset Formula $n$
+\end_inset
+
+.
+ They divide the point error by that length then count how often the fraciton falls below a threshold given by 
+\begin_inset Formula $r\in\mathbb{R}^{+}$
+\end_inset
+
+ (they used 
+\begin_inset Formula $r=0.10$
+\end_inset
+
+) to get the measure:
+ 
+\begin_inset Formula 
+\[
+PMP_{i}(r)=\frac{1}{N}\sum_{n}1[\frac{||p_{i,n}-g_{i,n}||^{2}}{D_{i,n}}<r]
+\]
+
+\end_inset
+
+For our purposes let B and T 
+\series medium
+be the human annotated base and tip and let L and R be the human annotated left and right crown edges.
+ The models predictions for each are given as B
+\begin_inset Formula $^{*}$
+\end_inset
+
+,
+ T
+\begin_inset Formula $^{*}$
+\end_inset
+
+,
+ L
+\begin_inset Formula $^{*}$
+\end_inset
+
+,
+ R
+\begin_inset Formula $^{*}$
+\end_inset
+
+ and the phenotype definitons are as follows:
+ 
+\begin_inset Formula 
+\begin{align*}
+\text{tree\_length} & :=H=||T-B||\\
+\text{crown\_width} & :=W=||R-L||\\
+\text{fall\_azimuth} & :=\theta=\arctan^{2}(T_{y}-B_{y},T_{x}-B_{x})\\
+\text{keypoint\_error} & :=d_{i}=||K^{*}_{i}-K_{i}||;K_{i}\in[B,T,L,R]
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+FIX: numerator must not be squared: squared length over length leaves metres, so r = 0.10 has no meaning. check against the original paper's equation (not verifiable from this environment).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+FIX: confirm what liu et al. show (likely: pmp ranks models closer to downstream measurement error than oks/pck) and reword; a metric does not yield errors.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+FIX: arctan^2 reads as arctan squared; use atan2. geometry.py uses a compass bearing, clockwise from north: theta = atan2(dx, dy). pixel y points down. use the corrected form below in a projected crs.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+FIX: [B,T,L,R] and [T,B] are interval notation; use set braces.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Formula 
+\begin{align*}
+PMP_{i}(r) & =\frac{1}{N}\sum_{n}\mathbf{1}\left[\frac{\|p_{i,n}-g_{i,n}\|}{D_{i,n}}<r\right]\\
+\theta & =\operatorname{atan2}(T_{x}-B_{x},\,T_{y}-B_{y})\bmod360^{\circ}\\
+d_{i} & =\|K_{i}^{*}-K_{i}\|,\quad K\in\{B,T,L,R\}
+\end{align*}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsubsection
+
+\series medium
+The evaluation metric we are considering is of the following form:
+ 
+\begin_inset Formula 
+\[
+S:=P^{\alpha}\cdot A^{\beta}\cdot M^{\gamma}
+\]
+
+\end_inset
+
+where P is the normalized keypoint error:
+ 
+\begin_inset Formula 
+\begin{align*}
+P^{\alpha} & =2^{-avg(z^{2}_{i})}\\
+z_{i} & =\begin{cases}
+\frac{d_{i}}{aH} & i\in[T,B]\\
+\frac{d_{i}}{bW} & i\in[L,R]
+\end{cases}\\
+\end{align*}
+
+\end_inset
+
+
+\begin_inset Newline newline
+\end_inset
+
+A is the directional error:
+ 
+\begin_inset Formula 
+\[
+A=2^{-(\Delta\theta}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+FIX: P^alpha = 2^(-avg z^2) conflates P with P^alpha; define P = 2^(-mean z^2), then S = P^alpha A^beta M^gamma.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+FIX: H and W in z_i must be ground truth; predicted H, W let a model shrink its own error by predicting large kites.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+FIX: A = 2^(-(Delta theta) is unclosed, Delta theta undefined, unwrapped, unnormalized (degrees vs radians changes the score 57x).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+FIX: M undefined. completion below.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+FIX: alpha, beta, gamma are not identifiable apart from a, b and the angle tolerance (identity below): fix weights, calibrate tolerances.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+FIX: P and A double-count: a tip error perpendicular to the stem is both a T error and an azimuth error. L/R keypoint error also charges the crossbar position along the stem, which no reported measurement uses.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Completion of the draft (rough):
+\begin_inset Formula 
+\begin{align*}
+A & =2^{-(\Delta\theta/\tau_{\theta})^{2}},\quad\Delta\theta=\left|\left((\theta^{*}-\theta+180^{\circ})\bmod360^{\circ}\right)-180^{\circ}\right|\\
+M & =\frac{1}{|\mathcal{C}|}\sum_{c\in\mathcal{C}}m_{c},\quad m_{c}=\begin{cases}\mathbf{1}[y_{c}^{*}=y_{c}] & c\text{ nominal (failure mode)}\\1-\frac{|r_{c}^{*}-r_{c}|}{K_{c}-1} & c\text{ ordinal (branch loss, intactness, health)}\end{cases}
+\end{align*}
+\end_inset
+
+Collapse identity (any weight is a rescaled tolerance):
+\begin_inset Formula 
+\[
+\prod_{j}\left(2^{-z_{j}^{2}}\right)^{\bar{w}_{j}}=2^{-\sum_{j}\bar{w}_{j}z_{j}^{2}},\qquad\bar{w}_{j}z_{j}^{2}=\left(\frac{e_{j}}{\tau_{j}/\sqrt{\bar{w}_{j}}}\right)^{2}
+\]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsubsection
+[recommended: measurement-space score S]
+\end_layout
+
+\begin_layout Standard
+Score the measurements the kite produces, not the four points. All quantities in projected metres; 
+\begin_inset Formula $H,W,\theta$
+\end_inset
+
+ from ground truth.
+\begin_inset Formula 
+\begin{align*}
+z_{\text{pos}} & =\frac{\|B^{*}-B\|}{\tau_{\text{pos}}\max(H,H_{\min})}\\
+z_{\text{dir}} & =\Delta\theta/\tau_{\text{dir}}\\
+z_{\text{len}} & =|\ln(H^{*}/H)|/\tau_{\text{len}}\\
+z_{\text{wid}} & =|\ln(W^{*}/W)|/\tau_{\text{wid}}\\
+S & =2^{-\sum_{j}w_{j}z_{j}^{2}/\sum_{j}w_{j}}
+\end{align*}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+sum only over components whose ground-truth landmarks have v>0: pos needs B; dir and len need B, T; wid needs L, R.
+\end_layout
+
+\begin_layout Itemize
+log ratios: symmetric over/under-estimation.
+\end_layout
+
+\begin_layout Itemize
+width is symmetric in L/R, so a base/tip swap is charged once, via 
+\begin_inset Formula $\Delta\theta=180^{\circ}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+z = 1 gives S = 0.5: each tolerance is the half-credit error.
+\end_layout
+
+\begin_layout Itemize
+attributes (M) stay out of S: class labels in the match rule turn a well-placed tree with a wrong label into a false positive plus a miss. report M on matched trees only.
+\end_layout
+
+\begin_layout Itemize
+name: [S is a placeholder; short name tbd].
+\end_layout
+
+\begin_layout Subsubsection
+[tolerance calibration]
+\end_layout
+
+\begin_layout Itemize
+[k] annotators label the same [n] trees in TreeAngle.
+\end_layout
+
+\begin_layout Itemize
+per component, 
+\begin_inset Formula $\sigma_{j}$
+\end_inset
+
+ = spread of the normalized inter-annotator error; set 
+\begin_inset Formula $\tau_{j}=2\sigma_{j}$
+\end_inset
+
+ (coco rule 
+\begin_inset Formula $k_{i}=2\sigma_{i}$
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Itemize
+weights equal; relative weighting then comes from measured human noise, not choice.
+\end_layout
+
+\begin_layout Itemize
+human-vs-human S gives the ceiling reported next to the model.
+\end_layout
+
+\begin_layout Subsubsection
+[dataset-level aggregation]
+\end_layout
+
+\begin_layout Itemize
+sort predictions by confidence; greedily match each to the unmatched ground-truth tree with highest S; true positive if 
+\begin_inset Formula $S\geq t$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+summary (101-point interpolated AP, as coco):
+\begin_inset Formula 
+\[
+\text{mAP}_{S}=\frac{1}{10}\sum_{t\in\{0.50,0.55,\dots,0.95\}}\text{AP}_{S}(t)
+\]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+box-only ground truth: ignore regions for 
+\begin_inset Formula $\text{AP}_{S}$
+\end_inset
+
+; counted in a separate box AP.
+\end_layout
+
+\begin_layout Itemize
+on true positives at t = 0.5, report physical units: median 
+\begin_inset Formula $\Delta\theta$
+\end_inset
+
+, flip rate, length and width log-ratio error, base error [m].
+\end_layout
+
+\begin_layout Subsubsection
+[map-level fall field]
+\end_layout
+
+\begin_layout Itemize
+grid the track ([25] m cells); per cell, circular mean azimuth for prediction and ground truth:
+\begin_inset Formula 
+\[
+\bar{\theta}_{c}=\arg\sum_{n\in c}e^{i\theta_{n}},\qquad E_{\text{map}}=\frac{\sum_{c}N_{c}\,\Delta(\bar{\theta}_{c}^{*},\bar{\theta}_{c})}{\sum_{c}N_{c}}
+\]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+exclude manually moved (and possibly thrown) trees here, not from S: their direction is not wind-driven.
+\end_layout
+
+\begin_layout Itemize
+this is the product vortex-fit methods consume; closest proxy for downstream use.
+\end_layout
+
+\begin_layout Subsection
+METRIC VALIDATION
+\end_layout
+
+\begin_layout Itemize
+perturbation study: apply controlled errors to ground-truth kites (rotation, tip shift along the stem, L/R jitter, base/tip swap); plot OKS, PCK, PMP and S against each. shows the OKS shape bias directly.
+\end_layout
+
+\begin_layout Itemize
+rank agreement: score [m] model variants (backbones, bands, annotation density) with each metric; kendall rank correlation of each metric with downstream error (
+\begin_inset Formula $E_{\text{map}}$
+\end_inset
+
+, or vortex-fit parameter error if in scope). claim holds if S agrees best.
+\end_layout
+
+\begin_layout Itemize
+report the human ceiling from the inter-annotator subset.
+\end_layout
+
+\begin_layout Subsection
+RESULTS
+\end_layout
+
+\begin_layout Itemize
+table: detection (
+\begin_inset Formula $\text{AP}_{S}$
+\end_inset
+
+ at 0.5, 0.75, mean; box AP).
+\end_layout
+
+\begin_layout Itemize
+table: direction (median 
+\begin_inset Formula $\Delta\theta$
+\end_inset
+
+, flip rate, 
+\begin_inset Formula $E_{\text{map}}$
+\end_inset
+
+) and size (length, width error).
+\end_layout
+
+\begin_layout Itemize
+table: attributes (macro-F1, quadratic-weighted kappa) next to inter-annotator agreement.
+\end_layout
+
+\begin_layout Itemize
+table: baselines on the components they can produce (axial azimuth error modulo 180 deg for boxes and lines).
+\end_layout
+
+\begin_layout Itemize
+breakdowns: tree type, failure mode, visibility, gsd, site.
+\end_layout
+
+\begin_layout Itemize
+figure: predicted vs ground-truth fall-vector map for one track.
+\end_layout
+
+\begin_layout Subsection
+DISCUSSION
+\end_layout
+
+\begin_layout Itemize
+snapped trees: length is the fallen segment, not tree height.
+\end_layout
+
+\begin_layout Itemize
+obscured (v=1) landmarks are noisier; report separately.
+\end_layout
+
+\begin_layout Itemize
+health and branch-loss labels are subjective; accuracy bounded by annotator agreement.
+\end_layout
+
+\begin_layout Itemize
+orthomosaic artifacts; transfer across sensors, forest types, leaf-on vs leaf-off.
+\end_layout
+
+\begin_layout Itemize
+stacked trees: occlusion and base/tip ambiguity.
+\end_layout
+
+\begin_layout Itemize
+manually moved and thrown trees break the wind-direction assumption.
+\end_layout
+
+\begin_layout Subsection
+CONCLUSION
+\end_layout
+
+\begin_layout Itemize
+[restate c1-c4 with headline numbers].
+\end_layout
+
+\begin_layout Itemize
+future: vortex-model fits from predicted fields; transfer to coarser aerial survey imagery; release dataset and tool.
+\end_layout
+
+\end_body
+\end_document
