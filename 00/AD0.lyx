@@ -103,17 +103,18 @@ ABSTRACT
 [number of tornados in US/canada each year]
 \end_layout
 
-\begin_layout Paragraph
-\begin_inset Flex URL
-status open
+\begin_layout Standard
+Sources: 
 
-\begin_layout Plain Layout
-https://www.ncei.noaa.gov/access/monitoring/monthly-report/tornadoes/202513
-\end_layout
+\begin_inset CommandInset href
+LatexCommand href
+name "NCEI 2025 annual tornado report"
+target "https://www.ncei.noaa.gov/access/monitoring/monthly-report/tornadoes/202513"
+literal "false"
 
 \end_inset
 
-
+.
 \end_layout
 
 \begin_layout Itemize
@@ -121,17 +122,34 @@ us: 1,559 tornadoes in 2025 (preliminary), 127% of the 1991-2020 mean, i.e. appr
 \end_layout
 
 \begin_layout Itemize
-canada: approx. 65/yr confirmed (1991-2020 mean); ntp estimates the true count at approx. 150/yr 
-\begin_inset Flex URL
-status open
-
-\begin_layout Plain Layout
-https://uwo.ca/ntp/docs/TornadoFactSheet_Canada.pdf
-\end_layout
+canada: approx. 65/yr confirmed, 1991-2020 (
+\begin_inset CommandInset href
+LatexCommand href
+name "NTP fact sheet"
+target "https://uwo.ca/ntp/docs/TornadoFactSheet_Canada.pdf"
+literal "false"
 
 \end_inset
 
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Sills et al. 2026"
+target "https://doi.org/10.1080/07055900.2026.2668542"
+literal "false"
 
+\end_inset
+
+ [verify total]); ntp estimates the true count at approx. 150/yr (
+\begin_inset CommandInset href
+LatexCommand href
+name "Sills et al. 2020"
+target "https://doi.org/10.1175/BAMS-D-20-0012.1"
+literal "false"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Itemize
@@ -143,21 +161,240 @@ point: confirmed counts track detection effort (population, roads, radar), not o
 \end_layout
 
 \begin_layout Itemize
-no national figure found [verify]. compute it: intersect spc tornado tracks (1950-2024) with forest land cover (nlcd classes 41/42/43 in the us; canada land cover); report % of tracks and % of path length in forest 
-\begin_inset Flex URL
-status open
-
-\begin_layout Plain Layout
-https://www.spc.noaa.gov/gis/svrgis/
-\end_layout
+us: no published count or fraction of tornadoes crossing forest. closest: forest was 35% of conus tornado damage area, 22,328 of 64,367 km2, 1995-2021, rising over time and concentrated in the southeast (
+\begin_inset CommandInset href
+LatexCommand href
+name "Munro et al. 2024"
+target "https://research.fs.usda.gov/treesearch/69581"
+literal "false"
 
 \end_inset
 
-
+). area, not count.
 \end_layout
 
 \begin_layout Itemize
-canada: many ntp detections are forest tracks found only by satellite or aerial survey [verify share].
+us, regional: 43% of indiana touchdowns 1950-2012 within 1 km of forest (
+\begin_inset CommandInset href
+LatexCommand href
+name "Kellner and Niyogi 2014"
+target "https://doi.org/10.1175/2013EI000548.1"
+literal "false"
+
+\end_inset
+
+); forest 86% of land cover inside the paths of the 31 may 1985 pennsylvania outbreak (
+\begin_inset CommandInset href
+LatexCommand href
+name "Dolney 2024"
+target "https://doi.org/10.1080/23754931.2024.2348597"
+literal "false"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Itemize
+russia: 770 of 1,763 known land tornadoes, 1900-2018 (approx. 44%), are known only from satellite-detected forest windthrow (
+\begin_inset CommandInset href
+LatexCommand href
+name "Chernokulsky et al. 2021"
+target "https://www.researchgate.net/publication/352728462"
+literal "false"
+
+\end_inset
+
+); 105 of 110 forest tracks found 2000-2014 had never been reported (
+\begin_inset CommandInset href
+LatexCommand href
+name "Shikhov and Chernokulsky 2018"
+target "https://doi.org/10.1016/j.rse.2017.10.002"
+literal "false"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Itemize
+canada: 231 previously unknown forest tornadoes, 1982-2020, found in satellite imagery (
+\begin_inset CommandInset href
+LatexCommand href
+name "Kunkel et al. 2023"
+target "https://doi.org/10.1175/JAMC-D-22-0070.1"
+literal "false"
+
+\end_inset
+
+); 2023: 42 of 86 tornadoes (49%) likely undocumented without ntp, 15 found by the satellite sweep of forest (
+\begin_inset CommandInset href
+LatexCommand href
+name "NTP 2023 summary"
+target "https://news.westernu.ca/2024/02/tornado-canada-2023/"
+literal "false"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Itemize
+opening for this paper: compute the us fraction. intersect spc tornado paths (
+\begin_inset CommandInset href
+LatexCommand href
+name "SPC severe weather GIS"
+target "https://www.spc.noaa.gov/gis/svrgis/"
+literal "false"
+
+\end_inset
+
+) with nlcd forest classes 41/42/43; report % of tracks and % of path length in forest.
+\end_layout
+
+\begin_layout Subsubsection
+[tornadoes with no anthropogenic damage]
+\end_layout
+
+\begin_layout Itemize
+no published estimate of tornadoes that crossed only farmland, grassland or forest.
+\end_layout
+
+\begin_layout Itemize
+proxy, ef-unknown: assigned when a tornado hits no ratable damage indicator (
+\begin_inset CommandInset href
+LatexCommand href
+name "NWS Directive 10-1605"
+target "https://www.weather.gov/media/directives/010_pdfs/pd01016005curr.pdf"
+literal "false"
+
+\end_inset
+
+); 606 us tornadoes, 8.1% of 2016-2021 (
+\begin_inset CommandInset href
+LatexCommand href
+name "Edwards et al. 2022"
+target "https://www.spc.noaa.gov/publications/edwards/oddities.pdf"
+literal "false"
+
+\end_inset
+
+). a floor: some no-damage tornadoes are still rated ef0 (
+\begin_inset CommandInset href
+LatexCommand href
+name "Edwards et al. 2021"
+target "https://doi.org/10.1175/JAMC-D-21-0058.1"
+literal "false"
+
+\end_inset
+
+ [verify]).
+\end_layout
+
+\begin_layout Itemize
+proxy, damage records: 28% of us tornadoes 1950-1995 had zero or unknown damage (
+\begin_inset CommandInset href
+LatexCommand href
+name "Simmons et al. 2013"
+target "https://sciencepolicy.colorado.edu/admin/publication_files/2012.31.pdf"
+literal "false"
+
+\end_inset
+
+); 30.6% zero property damage in storm events data (
+\begin_inset CommandInset href
+LatexCommand href
+name "Diaz and Joseph 2019"
+target "https://arxiv.org/abs/1807.03456"
+literal "false"
+
+\end_inset
+
+, preprint).
+\end_layout
+
+\begin_layout Itemize
+reporting: approx. 45% of central-us tornadoes reported; over 90% within 5 km of a city above 100k, under 70% at 20-25 km (
+\begin_inset CommandInset href
+LatexCommand href
+name "Potvin et al. 2019"
+target "https://repository.library.noaa.gov/view/noaa/25686"
+literal "false"
+
+\end_inset
+
+); population bias (
+\begin_inset CommandInset href
+LatexCommand href
+name "Anderson et al. 2007"
+target "https://doi.org/10.1175/WAF997.1"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Elsner et al. 2013"
+target "https://doi.org/10.1175/WCAS-D-12-00040.1"
+literal "false"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Itemize
+intensity: ef0 swaths hold the least developed land, 7.3% vs 19.9% for ef4 (
+\begin_inset CommandInset href
+LatexCommand href
+name "Strader et al. 2015"
+target "https://doi.org/10.1002/met.1482"
+literal "false"
+
+\end_inset
+
+); radar-observed tornadoes run approx. 1.5 ef categories above their ratings because most miss well-built structures (
+\begin_inset CommandInset href
+LatexCommand href
+name "Wurman et al. 2021"
+target "https://doi.org/10.1073/pnas.2021535118"
+literal "false"
+
+\end_inset
+
+); approx. 3x more tornadoes capable of ef2+ than rated ef2+ (
+\begin_inset CommandInset href
+LatexCommand href
+name "Potvin et al. 2022"
+target "https://repository.library.noaa.gov/view/noaa/45079"
+literal "false"
+
+\end_inset
+
+); simulated passes over sparse indicators bound the rural underestimate (
+\begin_inset CommandInset href
+LatexCommand href
+name "Dahl et al. 2017"
+target "https://doi.org/10.1175/MWR-D-16-0346.1"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Lombardo et al. 2023"
+target "https://doi.org/10.1175/JAMC-D-22-0197.1"
+literal "false"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Itemize
+opening for this paper: overlay spc paths on nlcd developed land or building footprints; count tornadoes with no structure in the path. not published.
 \end_layout
 
 \begin_layout Subsubsection
@@ -165,60 +402,169 @@ canada: many ntp detections are forest tracks found only by satellite or aerial 
 \end_layout
 
 \begin_layout Itemize
-ef scale: tree damage indicators (hardwood, softwood) span wide wind ranges and top out at moderate ratings, so forest tornadoes are rated low by construction [verify, cite].
+ef scale: tree indicators DI 27 (hardwood) and DI 28 (softwood) top out at DOD 5, debarking: expected 143 mph hardwood (EF3), 131 mph softwood (EF2) (
+\begin_inset CommandInset href
+LatexCommand href
+name "McDonald and Mehta 2006"
+target "https://www.spc.noaa.gov/faq/tornado/ef-ttu.pdf"
+literal "false"
+
+\end_inset
+
+). in practice tree-based ratings top out near ef2 (
+\begin_inset CommandInset href
+LatexCommand href
+name "Kunkel et al. 2023"
+target "https://doi.org/10.1175/JAMC-D-22-0070.1"
+literal "false"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Itemize
-cef scale (canada, 2013) and international fujita scale (essl, 2023) refine vegetation indicators.
+canadian ef scale (
+\begin_inset CommandInset href
+LatexCommand href
+name "Sills et al. 2014"
+target "https://www.yorku.ca/pat/research/dsills/papers/SLS27/SLS2014_Sillsetal_EF-Scale_ExtendedAbstract_Final2.pdf"
+literal "false"
+
+\end_inset
+
+) and international fujita scale (
+\begin_inset CommandInset href
+LatexCommand href
+name "ESSL 2023"
+target "https://www.essl.org/cms/wp-content/uploads/IF-scale_v1.0.pdf"
+literal "false"
+
+\end_inset
+
+) refine vegetation indicators.
 \end_layout
 
 \begin_layout Itemize
-treefall-pattern inversion: fit a vortex model (rankine-type core, radial inflow, translation) to observed fall vectors; holland et al. 2006, beck and dotzek 2010, karstens et al. 2013, lombardo et al. 2015, rhee and lombardo 2018 [check refs].
+treefall-pattern inversion: fit a vortex model (rankine-type core, radial inflow, translation) to observed fall vectors (
+\begin_inset CommandInset href
+LatexCommand href
+name "Holland et al. 2006"
+target "https://doi.org/10.1175/JAM2413.1"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Beck and Dotzek 2010"
+target "https://doi.org/10.1175/2010JAMC2254.1"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Karstens et al. 2013"
+target "https://doi.org/10.1175/JAMC-D-12-0206.1"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Lombardo et al. 2015"
+target "https://doi.org/10.1016/j.jweia.2014.12.007"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Rhee and Lombardo 2018"
+target "https://doi.org/10.1016/j.jweia.2018.07.017"
+literal "false"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Itemize
-radar: samples aloft, beam height grows with range; misses the near-surface layer.
+radar: samples aloft, beam height grows with range; strongest winds sit very near the ground (
+\begin_inset CommandInset href
+LatexCommand href
+name "Kosiba and Wurman 2023"
+target "https://doi.org/10.1038/s43247-023-00716-6"
+literal "false"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Itemize
-satellite track mapping: extent and width, not intensity.
+satellite track mapping: extent and width, not intensity; tracks clear over forest, faint over grassland (
+\begin_inset CommandInset href
+LatexCommand href
+name "Jedlovec et al. 2006"
+target "https://doi.org/10.1175/WAF923.1"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Kingfield and de Beurs 2017"
+target "https://doi.org/10.1175/JAMC-D-16-0228.1"
+literal "false"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Subsubsection
 [using treefall as a proxy pattern for tornado damages] 
 \end_layout
 
-\begin_layout Paragraph
-\begin_inset Flex URL
-status open
+\begin_layout Standard
+Sources: 
 
-\begin_layout Plain Layout
-https://doi.org/10.3390/rs18010141
-\end_layout
-
-\end_inset
-
-
-\begin_inset Flex URL
-status open
-
-\begin_layout Plain Layout
-https://journals.ametsoc.org/view/journals/apme/52/5/jamc-d-12-0206.1.xml
-\end_layout
+\begin_inset CommandInset href
+LatexCommand href
+name "Nasimi and Wood 2026"
+target "https://doi.org/10.3390/rs18010141"
+literal "false"
 
 \end_inset
 
+; 
 
-\begin_inset Flex URL
-status open
-
-\begin_layout Plain Layout
-https://www.sciencedirect.com/science/article/abs/pii/S0167610514002657?via%3Dihub
-\end_layout
+\begin_inset CommandInset href
+LatexCommand href
+name "Karstens et al. 2013"
+target "https://doi.org/10.1175/JAMC-D-12-0206.1"
+literal "false"
 
 \end_inset
 
+; 
 
+\begin_inset CommandInset href
+LatexCommand href
+name "Lombardo et al. 2015"
+target "https://doi.org/10.1016/j.jweia.2014.12.007"
+literal "false"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Itemize
@@ -238,7 +584,7 @@ bottleneck: inversion needs thousands of directed per-tree vectors per track; ma
 \end_layout
 
 \begin_layout Standard
-Tornadoes over forests are under-counted and under-rated because damage indicators are mostly structures. Fallen-tree patterns encode the near-surface wind field, but extracting per-tree fall vectors from imagery is manual or yields undirected stems (direction modulo 180 deg). We introduce a four-landmark kite annotation (base, tip, left and right crown edge) and the TreeAngle annotation tool, and train a keypoint model (KiteKey) on multispectral UAV imagery of [n] trees from [k] tornadoes. We propose a measurement-space score that normalizes base, azimuth, length and width errors by inter-annotator tolerance, and show it ranks models in closer agreement with downstream fall-field error than OKS, PCK or PMP. KiteKey reaches [x] AP, [y] deg median azimuth error and [z]% length error, and recovers failure mode and crown condition at [f1] macro-F1.
+Tornadoes over forests are under-counted and under-rated because damage indicators are mostly structures. Fallen-tree patterns encode the near-surface wind field, but per-tree fall vectors are still largely digitized by hand, and automated methods [verify: directed or axial direction; per-tree size and condition]. We introduce a four-landmark kite annotation (base, tip, left and right crown edge) and the TreeAngle annotation tool, and train a keypoint model (KiteKey) on multispectral UAV imagery of [n] trees from [k] tornadoes. We propose a measurement-space evaluation score that normalizes base, azimuth, length and width errors by inter-annotator tolerance. [results]
 \end_layout
 
 \begin_layout Subsection
@@ -247,20 +593,33 @@ INTRODUCTION
 
 \begin_layout Subsubsection
 [high windspeeds in near-surface regimes]
-\begin_inset Flex URL
-status open
-
-\begin_layout Plain Layout
-https://www.nature.com/articles/s43247-023-00716-6
 \end_layout
+
+\begin_layout Standard
+Sources: 
+
+\begin_inset CommandInset href
+LatexCommand href
+name "Kosiba and Wurman 2023"
+target "https://doi.org/10.1038/s43247-023-00716-6"
+literal "false"
 
 \end_inset
 
-
+.
 \end_layout
 
 \begin_layout Itemize
-peak damaging winds occur in the lowest tens of metres, below what radar resolves near the vortex [cite link above].
+peak winds occur very near the ground, below what radar resolves near the vortex (
+\begin_inset CommandInset href
+LatexCommand href
+name "Kosiba and Wurman 2023"
+target "https://doi.org/10.1038/s43247-023-00716-6"
+literal "false"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Itemize
@@ -269,24 +628,73 @@ near-surface intensity is inferred from damage; in forests the only damage indic
 
 \begin_layout Subsubsection
 [using treefall patterns for near-surface wind estimates] 
-\begin_inset Flex URL
-status open
-
-\begin_layout Plain Layout
-https://www.sciencedirect.com/science/article/abs/pii/S0167610518303271
 \end_layout
+
+\begin_layout Standard
+Sources: 
+
+\begin_inset CommandInset href
+LatexCommand href
+name "Rhee and Lombardo 2018"
+target "https://doi.org/10.1016/j.jweia.2018.07.017"
+literal "false"
 
 \end_inset
 
-
+.
 \end_layout
 
 \begin_layout Itemize
-inversion methods exist (see abstract list) but need directed per-tree vectors over entire tracks.
+inversion methods exist (
+\begin_inset CommandInset href
+LatexCommand href
+name "Holland et al. 2006"
+target "https://doi.org/10.1175/JAM2413.1"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Beck and Dotzek 2010"
+target "https://doi.org/10.1175/2010JAMC2254.1"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Rhee and Lombardo 2018"
+target "https://doi.org/10.1016/j.jweia.2018.07.017"
+literal "false"
+
+\end_inset
+
+) but need directed per-tree vectors over entire tracks.
 \end_layout
 
 \begin_layout Itemize
-current practice: manual vectors from field or aerial survey; small samples, annotator-dependent, slow.
+current practice: manual vectors from aerial imagery or field survey (
+\begin_inset CommandInset href
+LatexCommand href
+name "Karstens et al. 2013"
+target "https://doi.org/10.1175/JAMC-D-12-0206.1"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Lombardo et al. 2015"
+target "https://doi.org/10.1016/j.jweia.2014.12.007"
+literal "false"
+
+\end_inset
+
+); small samples, annotator-dependent, slow.
 \end_layout
 
 \begin_layout Subsubsection
@@ -294,7 +702,43 @@ current practice: manual vectors from field or aerial survey; small samples, ann
 \end_layout
 
 \begin_layout Itemize
-gap: automated methods output masks or lines (direction modulo 180 deg) or area damage maps; none give a directed vector plus size plus condition per tree.
+gap [verify]: automated tornado treefall detection already exists and some of it estimates fall direction (
+\begin_inset CommandInset href
+LatexCommand href
+name "Rhee et al. 2021"
+target "https://doi.org/10.1016/j.jweia.2020.104399"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Butt et al. 2024"
+target "https://doi.org/10.1175/AIES-D-23-0062.1"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Nasimi and Wood 2024"
+target "https://doi.org/10.3390/rs16071130"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Nasimi and Wood 2026"
+target "https://doi.org/10.3390/rs18010141"
+literal "false"
+
+\end_inset
+
+). read them before claiming a gap: check whether their directions are directed or axial (modulo 180 deg) and whether they give per-tree length, width and condition.
 \end_layout
 
 \begin_layout Itemize
@@ -320,63 +764,139 @@ EXISTING METHODS
 \begin_layout Subsubsection
 [segmentation,
  stem based fall direction] 
-\begin_inset Flex URL
-status open
-
-\begin_layout Plain Layout
-https://doi.org/10.1016/j.jweia.2020.104399
 \end_layout
+
+\begin_layout Standard
+Sources: 
+
+\begin_inset CommandInset href
+LatexCommand href
+name "Rhee et al. 2021"
+target "https://doi.org/10.1016/j.jweia.2020.104399"
+literal "false"
 
 \end_inset
 
-
+.
 \end_layout
 
-\begin_layout Subparagraph
-\begin_inset Flex URL
-status open
+\begin_layout Standard
+Sources: 
 
-\begin_layout Plain Layout
-https://www.mdpi.com/2072-4292/14/1/75
-\end_layout
+\begin_inset CommandInset href
+LatexCommand href
+name "Reder et al. 2022"
+target "https://doi.org/10.3390/rs14010075"
+literal "false"
 
 \end_inset
 
+; 
 
-\begin_inset Flex URL
-status open
-
-\begin_layout Plain Layout
-https://doi.org/10.1175/AIES-D-23-0062.1
-\end_layout
-
-\end_inset
-
-
-\begin_inset Flex URL
-status open
-
-\begin_layout Plain Layout
-https://doi.org/10.3390/rs16071130
-\end_layout
+\begin_inset CommandInset href
+LatexCommand href
+name "Butt et al. 2024"
+target "https://doi.org/10.1175/AIES-D-23-0062.1"
+literal "false"
 
 \end_inset
 
+; 
 
-\begin_inset Flex URL
-status open
-
-\begin_layout Plain Layout
-https://doi.org/10.3390/rs18010141
-\end_layout
+\begin_inset CommandInset href
+LatexCommand href
+name "Nasimi and Wood 2024"
+target "https://doi.org/10.3390/rs16071130"
+literal "false"
 
 \end_inset
 
+; 
 
+\begin_inset CommandInset href
+LatexCommand href
+name "Nasimi and Wood 2026"
+target "https://doi.org/10.3390/rs18010141"
+literal "false"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Itemize
-segment fallen stems, then fit a line or skeleton; azimuth only modulo 180 deg unless the root plate or crown is detected separately.
+tornado treefall: image processing (
+\begin_inset CommandInset href
+LatexCommand href
+name "Rhee et al. 2021"
+target "https://doi.org/10.1016/j.jweia.2020.104399"
+literal "false"
+
+\end_inset
+
+), deep learning detection with directional analysis (
+\begin_inset CommandInset href
+LatexCommand href
+name "Butt et al. 2024"
+target "https://doi.org/10.1175/AIES-D-23-0062.1"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Nasimi and Wood 2024"
+target "https://doi.org/10.3390/rs16071130"
+literal "false"
+
+\end_inset
+
+), shape-aware refinement of detections (
+\begin_inset CommandInset href
+LatexCommand href
+name "Nasimi and Wood 2026"
+target "https://doi.org/10.3390/rs18010141"
+literal "false"
+
+\end_inset
+
+), treefall analysis of canadian forest tornadoes (
+\begin_inset CommandInset href
+LatexCommand href
+name "Butt et al. 2025"
+target "https://doi.org/10.1175/MWR-D-24-0249.1"
+literal "false"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Itemize
+windthrow stems, non-tornado: u-net stem segmentation on uav orthomosaics (
+\begin_inset CommandInset href
+LatexCommand href
+name "Reder et al. 2022"
+target "https://doi.org/10.3390/rs14010075"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Reder et al. 2024"
+target "https://doi.org/10.1016/j.foreco.2024.122411"
+literal "false"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Itemize
+typical pipeline: segment stems, then fit a line or skeleton; azimuth only modulo 180 deg unless the root plate or crown is detected separately [check each paper].
 \end_layout
 
 \begin_layout Itemize
@@ -385,54 +905,89 @@ crossing or stacked stems merge into one mask; no crown width or condition.
 
 \begin_layout Subsubsection
 [damage mapping and individual tree detection] 
-\begin_inset Flex URL
-status open
-
-\begin_layout Plain Layout
-https://doi.org/10.3390/rs13081530
 \end_layout
+
+\begin_layout Standard
+Sources: 
+
+\begin_inset CommandInset href
+LatexCommand href
+name "Olmo et al. 2021"
+target "https://doi.org/10.3390/rs13081530"
+literal "false"
 
 \end_inset
 
+; 
 
-\begin_inset Flex URL
-status open
-
-\begin_layout Plain Layout
-https://doi.org/10.5194/bg-18-6517-2021
-\end_layout
-
-\end_inset
-
-
-\begin_inset Flex URL
-status open
-
-\begin_layout Plain Layout
-https://doi.org/10.5194/isprs-annals-V-3-2022-455-2022
-\end_layout
+\begin_inset CommandInset href
+LatexCommand href
+name "Araujo et al. 2021"
+target "https://doi.org/10.5194/bg-18-6517-2021"
+literal "false"
 
 \end_inset
 
+; 
 
-\begin_inset Flex URL
-status open
-
-\begin_layout Plain Layout
-https://www.sciencedirect.com/science/article/pii/S0378112724007230?via%3Dihub
-\end_layout
+\begin_inset CommandInset href
+LatexCommand href
+name "Osio et al. 2022"
+target "https://doi.org/10.5194/isprs-annals-V-3-2022-455-2022"
+literal "false"
 
 \end_inset
 
+; 
 
+\begin_inset CommandInset href
+LatexCommand href
+name "Reder et al. 2024"
+target "https://doi.org/10.1016/j.foreco.2024.122411"
+literal "false"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Itemize
-area-level windthrow mapping (change detection, canopy height or lidar differencing, satellite indices): extent and severity, no per-tree direction.
+area-level windthrow mapping from satellite (
+\begin_inset CommandInset href
+LatexCommand href
+name "Olmo et al. 2021"
+target "https://doi.org/10.3390/rs13081530"
+literal "false"
+
+\end_inset
+
+): extent and severity, no per-tree direction.
 \end_layout
 
 \begin_layout Itemize
-individual tree detection and crown delineation assume standing trees (apex, compact crown); fallen trees break both assumptions.
+repeat drone surveys of treefall and branchfall rates in tropical forest (
+\begin_inset CommandInset href
+LatexCommand href
+name "Araujo et al. 2021"
+target "https://doi.org/10.5194/bg-18-6517-2021"
+literal "false"
+
+\end_inset
+
+): counts, not wind direction.
+\end_layout
+
+\begin_layout Itemize
+individual tree detection and condition for standing trees (
+\begin_inset CommandInset href
+LatexCommand href
+name "Osio et al. 2022"
+target "https://doi.org/10.5194/isprs-annals-V-3-2022-455-2022"
+literal "false"
+
+\end_inset
+
+); fallen trees lack an apex and compact crown, so these methods do not transfer directly.
 \end_layout
 
 \begin_layout Subsubsection
@@ -440,30 +995,40 @@ individual tree detection and crown delineation assume standing trees (apex, com
 \end_layout
 
 \begin_layout Standard
-\begin_inset Flex URL
-status open
+Sources: 
 
-\begin_layout Plain Layout
-https://doi.org/10.1175/JAMC-D-12-0206.1
-\end_layout
-
-\end_inset
-
-
-\begin_inset Flex URL
-status open
-
-\begin_layout Plain Layout
-https://patents.google.com/patent/CN117765466A/en
-\end_layout
+\begin_inset CommandInset href
+LatexCommand href
+name "Karstens et al. 2013"
+target "https://doi.org/10.1175/JAMC-D-12-0206.1"
+literal "false"
 
 \end_inset
 
+; 
 
+\begin_inset CommandInset href
+LatexCommand href
+name "CN117765466A"
+target "https://patents.google.com/patent/CN117765466A/en"
+literal "false"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Itemize
-2-point vectors (base, tip): direction and length; no width; base/tip confusion when the root plate is hidden.
+2-point vectors (base, tip), hand-digitized from aerial imagery (
+\begin_inset CommandInset href
+LatexCommand href
+name "Karstens et al. 2013"
+target "https://doi.org/10.1175/JAMC-D-12-0206.1"
+literal "false"
+
+\end_inset
+
+): direction and length; no width; base/tip confusion when the root plate is hidden.
 \end_layout
 
 \begin_layout Itemize
@@ -471,11 +1036,29 @@ oriented bounding boxes: axial direction and width; no base/tip.
 \end_layout
 
 \begin_layout Itemize
-kite: 2-point vector plus a crown cross-axis. the crown side breaks base/tip symmetry, giving directed azimuth, length, width and kite area in coco keypoint format.
+kite: 2-point vector plus a crown cross-axis. the crown side breaks base/tip symmetry, giving directed azimuth, length, width and kite area in coco keypoint format (
+\begin_inset CommandInset href
+LatexCommand href
+name "Lin et al. 2014"
+target "https://doi.org/10.1007/978-3-319-10602-1_48"
+literal "false"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Itemize
-cn117765466a: [summarize claims; not verified here].
+
+\begin_inset CommandInset href
+LatexCommand href
+name "CN117765466A"
+target "https://patents.google.com/patent/CN117765466A/en"
+literal "false"
+
+\end_inset
+
+: [summarize claims; patent record could not be retrieved from this environment].
 \end_layout
 
 \begin_layout Itemize
@@ -491,15 +1074,78 @@ DATA COLLECTION
 \end_layout
 
 \begin_layout Itemize
-report density scales with population and road access (population bias) [cite].
+report density scales with population: over 90% reported within 5 km of a large city, approx. 45% overall in the central us (
+\begin_inset CommandInset href
+LatexCommand href
+name "Potvin et al. 2019"
+target "https://repository.library.noaa.gov/view/noaa/25686"
+literal "false"
+
+\end_inset
+
+); the town/countryside gap has narrowed since 1950 (
+\begin_inset CommandInset href
+LatexCommand href
+name "Anderson et al. 2007"
+target "https://doi.org/10.1175/WAF997.1"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Elsner et al. 2013"
+target "https://doi.org/10.1175/WCAS-D-12-00040.1"
+literal "false"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Itemize
-forested tracks lack structural indicators and receive shorter or no damage surveys.
+forested tracks lack structural indicators; many are found only later, in satellite imagery (
+\begin_inset CommandInset href
+LatexCommand href
+name "Shikhov and Chernokulsky 2018"
+target "https://doi.org/10.1016/j.rse.2017.10.002"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Kunkel et al. 2023"
+target "https://doi.org/10.1175/JAMC-D-22-0070.1"
+literal "false"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Itemize
-canada: approx. 65 confirmed/yr vs approx. 150 estimated (ntp fact sheet).
+canada: approx. 65 confirmed/yr vs approx. 150 estimated (
+\begin_inset CommandInset href
+LatexCommand href
+name "NTP fact sheet"
+target "https://uwo.ca/ntp/docs/TornadoFactSheet_Canada.pdf"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Sills et al. 2020"
+target "https://doi.org/10.1175/BAMS-D-20-0012.1"
+literal "false"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Subsubsection
@@ -507,7 +1153,43 @@ canada: approx. 65 confirmed/yr vs approx. 150 estimated (ntp fact sheet).
 \end_layout
 
 \begin_layout Itemize
-satellite (sentinel-2 10 m, planetscope approx. 3 m): track detection, not single trees.
+satellite (landsat 30 m, sentinel-2 10 m): track detection in forest, not single trees (
+\begin_inset CommandInset href
+LatexCommand href
+name "Jedlovec et al. 2006"
+target "https://doi.org/10.1175/WAF923.1"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Shikhov and Chernokulsky 2018"
+target "https://doi.org/10.1016/j.rse.2017.10.002"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Kunkel et al. 2023"
+target "https://doi.org/10.1175/JAMC-D-22-0070.1"
+literal "false"
+
+\end_inset
+
+); sentinel-2 found approx. 70% of 100+ new russian tornadoes in 2017 (
+\begin_inset CommandInset href
+LatexCommand href
+name "Shikhov and Azhigov 2019"
+target "https://meetingorganizer.copernicus.org/ECSS2019/ECSS2019-83.pdf"
+literal "false"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Itemize
@@ -536,16 +1218,20 @@ TreeAngle exports per-band geotiffs (native values) and rgb pngs on the same cro
 
 \begin_layout Subsubsection
 [problems with orthomosaic v raw images for geometric analysis?] 
-\begin_inset Flex URL
-status open
-
-\begin_layout Plain Layout
-https://arxiv.org/html/2509.12400v2
 \end_layout
+
+\begin_layout Standard
+Sources: 
+
+\begin_inset CommandInset href
+LatexCommand href
+name "Zhu et al. 2025"
+target "https://arxiv.org/abs/2509.12400"
+literal "false"
 
 \end_inset
 
-
+.
 \end_layout
 
 \begin_layout Itemize
@@ -561,6 +1247,19 @@ raw frames: no seam or warp artifacts, finest detail; but perspective, variable 
 \end_layout
 
 \begin_layout Itemize
+precedent: raw frames vs orthomosaics for palm detection and crown-center localization (
+\begin_inset CommandInset href
+LatexCommand href
+name "Zhu et al. 2025"
+target "https://arxiv.org/abs/2509.12400"
+literal "false"
+
+\end_inset
+
+); read before citing, preprint.
+\end_layout
+
+\begin_layout Itemize
 test: re-annotate a subset on raw frames, project to the map, measure ortho-induced azimuth and length error.
 \end_layout
 
@@ -572,88 +1271,8 @@ decision for this paper: [ortho / raw], with justification.
 ANNOTATION 
 \end_layout
 
-\begin_layout Itemize
-tool: TreeAngle (QGIS plugin). per tree, four landmarks in order: base (root collar or trunk break), tip (farthest stem point), left and right crown edge (widest crown extent; left is left when looking from base to tip).
-\end_layout
-
-\begin_layout Itemize
-visibility per landmark: 0 missing, 1 placed but obscured, 2 visible. partial trees need a detection box; box-only trees allowed.
-\end_layout
-
-\begin_layout Itemize
-derived per tree: length 
-\begin_inset Formula $H=\|T-B\|$
-\end_inset
-
-, width 
-\begin_inset Formula $W=\|R-L\|$
-\end_inset
-
-, azimuth 
-\begin_inset Formula $\theta$
-\end_inset
-
- (bearing base to tip, deg clockwise from grid north), wind-from direction 
-\begin_inset Formula $\theta+180^{\circ}$
-\end_inset
-
-, kite area.
-\end_layout
-
-\begin_layout Itemize
-attributes per tree: failure mode (uprooted, basal / mid-trunk / upper-trunk snap, crown break, thrown, manually moved), branch loss, intactness, health, root plate visible, tree type, exposure, ground type, annotator confidence.
-\end_layout
-
-\begin_layout Itemize
-guidelines: [rules for crossing stems, piles, partial crowns, detached tops, root plates].
-\end_layout
-
-\begin_layout Itemize
-inter-annotator subset: [n] trees x [k] annotators; gives per-component tolerances for the metric.
-\end_layout
-
-\begin_layout Itemize
-export: [576] px crops, 90/180/270 deg rotations (train only), tree-disjoint geographic splits 70/20/10 with a 10% halo, coco keypoint json; roboflow review round-trip back to the map.
-\end_layout
-
-\begin_layout Itemize
-stats table: trees, images, class counts, visibility rates, length and width distributions.
-\end_layout
-
 \begin_layout Subsection
 TRAINING 
-\end_layout
-
-\begin_layout Itemize
-model: [yolo-pose / rtmpose / vitpose / other]; bottom-up suits dense piles, top-down needs a detector first.
-\end_layout
-
-\begin_layout Itemize
-input: rgb vs multispectral (band ablation); crop [576] px; gsd fixed or varied.
-\end_layout
-
-\begin_layout Itemize
-keypoint sigmas in the oks loss: set from inter-annotator spread, not coco defaults.
-\end_layout
-
-\begin_layout Itemize
-augmentation: 90 deg rotations preserve labels; mirror flips must swap left and right (flip index), because left/right is defined relative to base to tip.
-\end_layout
-
-\begin_layout Itemize
-splits: tree-disjoint geographic; no tree or halo shared across splits.
-\end_layout
-
-\begin_layout Itemize
-baselines on the same splits: axis-aligned box detector, oriented box detector, 2-point (base, tip) keypoint model, segmentation plus line fit.
-\end_layout
-
-\begin_layout Itemize
-ablations: kite vs 2-point; with and without obscured (v=1) points; band sets; sigma choice.
-\end_layout
-
-\begin_layout Itemize
-hyperparameters table: epochs, learning rate, batch, image size, hardware, seeds.
 \end_layout
 
 \begin_layout Subsection
@@ -725,19 +1344,23 @@ attributes on matched trees: macro-F1 (failure mode, nominal), quadratic-weighte
 
 \begin_layout Subsubsection
 [classical metrics] 
-\begin_inset Flex URL
-status open
-
-\begin_layout Plain Layout
-https://www.emergentmind.com/topics/keypoint-based-evaluation-metrics
 \end_layout
 
+\begin_layout Standard
+Sources: 
+
+\begin_inset CommandInset href
+LatexCommand href
+name "Emergent Mind overview"
+target "https://www.emergentmind.com/topics/keypoint-based-evaluation-metrics"
+literal "false"
+
 \end_inset
 
+.
+\end_layout
 
-\begin_inset Newline newline
-\end_inset
-
+\begin_layout Standard
 The traditional metrics for evaluating keypoint detection include Repeatability,
  Average Precision (AP),
  mean Average Precision (mAP),
@@ -760,7 +1383,7 @@ where
 \end_layout
 
 \begin_layout Standard
-where 
+
 \begin_inset Formula $P$
 \end_inset
 
@@ -805,7 +1428,7 @@ FIX: repeatability is an interest-point metric (feature matching under viewpoint
 status open
 
 \begin_layout Plain Layout
-FIX: body text sits inside subsubsection (heading) layouts via newline insets here and in the next three sections; it renders as heading text and enters the toc. move body text into standard paragraphs.
+FIX: emergent mind is an aggregator, not a citable source. cite primary papers: lin et al. 2014 (coco ap, oks), yang and ramanan 2013 (pck).
 \end_layout
 
 \end_inset
@@ -815,19 +1438,24 @@ FIX: body text sits inside subsubsection (heading) layouts via newline insets he
 
 \begin_layout Subsubsection
 OKS 
-\begin_inset Flex URL
-status open
-
-\begin_layout Plain Layout
-https://link.springer.com/chapter/10.1007/978-3-319-10602-1_48
+ 
 \end_layout
 
+\begin_layout Standard
+Sources: 
+
+\begin_inset CommandInset href
+LatexCommand href
+name "Lin et al. 2014"
+target "https://doi.org/10.1007/978-3-319-10602-1_48"
+literal "false"
+
 \end_inset
 
- 
-\begin_inset Newline newline
-\end_inset
+.
+\end_layout
 
+\begin_layout Standard
 OKS is the standard evaluation criterion used to evaluate performance on human pose estimation to measure overall performance of all keypoints.
  Object Keypoint Similarity taks the scale variant similarity between prediction (
 \begin_inset Formula $p_{i}$
@@ -997,26 +1625,44 @@ The same azimuth error is penalized 3x harder on a 30 x 5 m conifer (H/W = 6) th
 
 \begin_layout Subsubsection
 [Percentage of Measured Phenotype] 
-\begin_inset Flex URL
-status open
-
-\begin_layout Plain Layout
-https://doi.org/10.24963/ijcai.2024/816
 \end_layout
 
+\begin_layout Standard
+Sources: 
+
+\begin_inset CommandInset href
+LatexCommand href
+name "Liu et al. 2024"
+target "https://doi.org/10.24963/ijcai.2024/816"
+literal "false"
+
 \end_inset
 
+.
+\end_layout
 
-\begin_inset Newline newline
-\end_inset
-
-
-\begin_inset Newline newline
-\end_inset
-
+\begin_layout Standard
 Liu et al found that measuring keypoint predictions against the specific anatomical landmark,
  normalizing by size of the feature,
- yielded on average fewer downstream measurment errors when compared against conventional evaluation metrics such as Object Keypoint Similarity (OKS) or Percentage of Correct Keypoints (PCK).
+ yielded on average fewer downstream measurment errors when compared against conventional evaluation metrics such as Object Keypoint Similarity (OKS, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Lin et al. 2014"
+target "https://doi.org/10.1007/978-3-319-10602-1_48"
+literal "false"
+
+\end_inset
+
+) or Percentage of Correct Keypoints (PCK, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Yang and Ramanan 2013"
+target "https://doi.org/10.1109/TPAMI.2012.261"
+literal "false"
+
+\end_inset
+
+).
  
 \begin_inset Newline newline
 \end_inset
@@ -1100,7 +1746,7 @@ be the human annotated base and tip and let L and R be the human annotated left 
 status open
 
 \begin_layout Plain Layout
-FIX: numerator must not be squared: squared length over length leaves metres, so r = 0.10 has no meaning. check against the original paper's equation (not verifiable from this environment).
+FIX: numerator must not be squared: squared length over length leaves metres, so r = 0.10 has no meaning. secondary summaries of liu et al. 2024 show the plain distance over the shortest phenotype length; confirm against the paper's own equation (arxiv 2405.12476).
 \end_layout
 
 \end_inset
@@ -1113,7 +1759,7 @@ FIX: numerator must not be squared: squared length over length leaves metres, so
 status open
 
 \begin_layout Plain Layout
-FIX: confirm what liu et al. show (likely: pmp ranks models closer to downstream measurement error than oks/pck) and reword; a metric does not yield errors.
+FIX: liu et al. 2024 is a fish keypoint benchmark (aquaculture morphology). confirm what it shows (likely: pmp tracks downstream measurement error better than oks/pck) and reword; a metric does not yield errors.
 \end_layout
 
 \end_inset
@@ -1161,6 +1807,10 @@ d_{i} & =\|K_{i}^{*}-K_{i}\|,\quad K\in\{B,T,L,R\}
 \end_layout
 
 \begin_layout Subsubsection
+[proposed evaluation metric S]
+\end_layout
+
+\begin_layout Standard
 
 \series medium
 The evaluation metric we are considering is of the following form:
@@ -1370,6 +2020,15 @@ per component,
 \begin_inset Formula $k_{i}=2\sigma_{i}$
 \end_inset
 
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Lin et al. 2014"
+target "https://doi.org/10.1007/978-3-319-10602-1_48"
+literal "false"
+
+\end_inset
+
 ).
 \end_layout
 
@@ -1394,7 +2053,16 @@ sort predictions by confidence; greedily match each to the unmatched ground-trut
 \end_layout
 
 \begin_layout Itemize
-summary (101-point interpolated AP, as coco):
+summary (101-point interpolated AP, as coco, 
+\begin_inset CommandInset href
+LatexCommand href
+name "Lin et al. 2014"
+target "https://doi.org/10.1007/978-3-319-10602-1_48"
+literal "false"
+
+\end_inset
+
+):
 \begin_inset Formula 
 \[
 \text{mAP}_{S}=\frac{1}{10}\sum_{t\in\{0.50,0.55,\dots,0.95\}}\text{AP}_{S}(t)
@@ -1441,106 +2109,6 @@ exclude manually moved (and possibly thrown) trees here, not from S: their direc
 
 \begin_layout Itemize
 this is the product vortex-fit methods consume; closest proxy for downstream use.
-\end_layout
-
-\begin_layout Subsection
-METRIC VALIDATION
-\end_layout
-
-\begin_layout Itemize
-perturbation study: apply controlled errors to ground-truth kites (rotation, tip shift along the stem, L/R jitter, base/tip swap); plot OKS, PCK, PMP and S against each. shows the OKS shape bias directly.
-\end_layout
-
-\begin_layout Itemize
-rank agreement: score [m] model variants (backbones, bands, annotation density) with each metric; kendall rank correlation of each metric with downstream error (
-\begin_inset Formula $E_{\text{map}}$
-\end_inset
-
-, or vortex-fit parameter error if in scope). claim holds if S agrees best.
-\end_layout
-
-\begin_layout Itemize
-report the human ceiling from the inter-annotator subset.
-\end_layout
-
-\begin_layout Subsection
-RESULTS
-\end_layout
-
-\begin_layout Itemize
-table: detection (
-\begin_inset Formula $\text{AP}_{S}$
-\end_inset
-
- at 0.5, 0.75, mean; box AP).
-\end_layout
-
-\begin_layout Itemize
-table: direction (median 
-\begin_inset Formula $\Delta\theta$
-\end_inset
-
-, flip rate, 
-\begin_inset Formula $E_{\text{map}}$
-\end_inset
-
-) and size (length, width error).
-\end_layout
-
-\begin_layout Itemize
-table: attributes (macro-F1, quadratic-weighted kappa) next to inter-annotator agreement.
-\end_layout
-
-\begin_layout Itemize
-table: baselines on the components they can produce (axial azimuth error modulo 180 deg for boxes and lines).
-\end_layout
-
-\begin_layout Itemize
-breakdowns: tree type, failure mode, visibility, gsd, site.
-\end_layout
-
-\begin_layout Itemize
-figure: predicted vs ground-truth fall-vector map for one track.
-\end_layout
-
-\begin_layout Subsection
-DISCUSSION
-\end_layout
-
-\begin_layout Itemize
-snapped trees: length is the fallen segment, not tree height.
-\end_layout
-
-\begin_layout Itemize
-obscured (v=1) landmarks are noisier; report separately.
-\end_layout
-
-\begin_layout Itemize
-health and branch-loss labels are subjective; accuracy bounded by annotator agreement.
-\end_layout
-
-\begin_layout Itemize
-orthomosaic artifacts; transfer across sensors, forest types, leaf-on vs leaf-off.
-\end_layout
-
-\begin_layout Itemize
-stacked trees: occlusion and base/tip ambiguity.
-\end_layout
-
-\begin_layout Itemize
-manually moved and thrown trees break the wind-direction assumption.
-\end_layout
-
-\begin_layout Subsection
-CONCLUSION
-\end_layout
-
-\begin_layout Itemize
-[restate c1-c4 with headline numbers].
-\end_layout
-
-\begin_layout Itemize
-future: vortex-model fits from predicted fields; transfer to coarser aerial survey imagery; release dataset and tool.
 \end_layout
 
 \end_body
