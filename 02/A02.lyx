@@ -1,0 +1,809 @@
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\use_default_options true
+\maintain_unincluded_children no
+\language american
+\language_package default
+\inputencoding utf8
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "beramono" "default"
+\font_math "auto" "auto"
+\font_default_family ttdefault
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement class
+\float_alignment class
+\paperfontsize default
+\spacing onehalf
+\use_hyperref false
+\papersize default
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\crossref_package refstyle
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\customcolor lyxbackgroundcolor 0f0f0f
+\customcolor lyxfontcolor d8d8d8
+\backgroundcolor black
+\fontcolor white
+\notefontcolor lightgray
+\boxbgcolor red
+\table_border_color default
+\table_odd_row_color default
+\table_even_row_color default
+\table_alt_row_colors_start 1
+\index Index
+\shortcut idx
+\color #ff5500
+\end_index
+\leftmargin 4cm
+\topmargin 1cm
+\rightmargin 4cm
+\bottommargin 1cm
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tablestyle Simple_Grid
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content true
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\docbook_mathml_version 0
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+\align center
+
+\bar under
+ABSTRACT
+\bar default
+ 
+\end_layout
+
+\begin_layout Standard
+Tornadoes that affect forests are under-rated and under-counted because standard damage indicators mostly include structures.
+ Fallen-tree patterns encode the near-surface wind field,
+ but per-tree fall vectors are still largely digitized by hand,
+ and automated methods [verify:
+ directed or axial direction;
+ per-tree size and condition].
+ We introduce a method and model for automated per-tree detection built upon a [verify:
+ novel?] four landmark 
+\begin_inset Quotes eld
+\end_inset
+
+kite annotation
+\begin_inset Quotes erd
+\end_inset
+
+ (base,
+ tip,
+ left and right crown edge) and the TreeAngle annotation tool,
+ and train a keypoint model (KiteKey) on multispectral UAV imagery of [n] trees from [k] tornadoes.
+ We propose a measurement-space evaluation score that measures morphology,
+ base,
+ azimuth,
+ length and width errors.
+ [results]
+\begin_inset Newline newline
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\bar under
+INTRODUCTION
+\bar default
+ 
+\end_layout
+
+\begin_layout Standard
+An established method for calculating windspeeds in non-anthropogenic areas is treefall-pattern inversion:
+ fit a vortex model (Rankine-type core,
+ radial inflow,
+ translation) to observed fall-vectors (Holland et al.
+ 2006,
+ Beck and Dotzek 2010,
+ Karstens et al.
+ 2013,
+ Lombardo et al.
+ 2015,
+ Rhee and Lombardo 2018)
+\end_layout
+
+\begin_layout Standard
+Each large,
+ wind-fallen tree records local wind direction at the time of failure.
+ Its size,
+ species,
+ and failure mode can provide a lower bound on wind speed at the time of failure.
+ Together,
+ the fall-direction,
+ size,
+ failure mode,
+ and species can produce a vector of wind direction and a lower bound on wind speed at the time of failure (Nasimi and Wood 2026).
+\end_layout
+
+\begin_layout Standard
+The convergence,
+ cross-track asymmetry,
+ and swath width of the resultant vector field provide constraints for vortex parameters,
+ including tangential/radial ratio,
+ translation speed,
+ potential core radius,
+ and near-surface peak wind (Karstens et al.
+ 2013).
+ 
+\end_layout
+
+\begin_layout Standard
+While inversion can estimate wind speeds where no structures exist,
+ it suffers from a manual scaling bottleneck:
+ producing the thousands of directed,
+ per-tree,
+ per-track vectors needed for this method is slow and labor intensive.
+ 
+\end_layout
+
+\begin_layout Standard
+Automated treefall detection already exists and some of it estimates fall direction (Rhee et al.
+ 2021,
+ Butt et al.
+ 2024,
+ Nasimi and Wood 2024,
+ 2026),
+ but here we contribute a new method for automated treefall detection,
+ one which solves both the detection of fallen trees and fall-direction as well as other per-tree metrics including crown width,
+ height of broken target,
+ and morphology.
+ Existing methods for solving this problem include but are not limited to segmentation (Rhee et al.
+ 2021,
+ Butt et al.
+ 2024,
+ Nasimi and Wood 2024,
+ 2026,
+ Reder et al.
+ 2022),
+ damage mapping and individual tree detection (Olmo et al.
+ 2021,
+ Araujo et al.
+ 2021,
+ Osio et al.
+ 2022,
+ Reder et al.
+ 2025),
+ and geometric solutions including 2-point fall vectors and oriented bounding boxes (Lin paper).
+ To the best of our knowledge,
+ this is the first work to formulate fallen-tree mapping in aerial imagery as a keypoint-detection problem.
+ Each fallen tree or tree fragment is described by four learned landmarks (base,
+ tip,
+ and the distal crown points) instead of a mask,
+ line segment,
+ or box.
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\bar under
+DOMAIN OBJECTS
+\bar default
+ 
+\end_layout
+
+\begin_layout Standard
+A 
+\bar under
+raster
+\bar default
+ of 
+\begin_inset Formula $n\in\mathbb{N}$
+\end_inset
+
+ bands is a pair 
+\begin_inset Formula $R=(M,\varphi)$
+\end_inset
+
+.
+ 
+\begin_inset Formula $M$
+\end_inset
+
+ assigns band values 
+\begin_inset Formula $M_{p}=\beta(p)=(\beta_{1}(p),\dots,\beta_{n}(p))\in\mathbb{R}^{n}$
+\end_inset
+
+ to each pixel address 
+\begin_inset Formula $p\in A$
+\end_inset
+
+ and 
+\begin_inset Formula $\varphi$
+\end_inset
+
+ maps image coordinates to ground coordinates defined in a fixed projected coordinate system.
+\begin_inset Formula 
+\[
+\varphi:\mathbb{R}^{2}\rightarrow\mathbb{R}^{2},\qquad\varphi(x,y)=\begin{bmatrix}E_{0}\\
+N_{0}
+\end{bmatrix}+g\begin{bmatrix}1 & 0\\
+0 & -1
+\end{bmatrix}\begin{bmatrix}x\\
+y
+\end{bmatrix}=\begin{bmatrix}E_{0}+gx\\
+N_{0}-gy
+\end{bmatrix}
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $(\textnormal{E}_{0},\textnormal{N}_{0})$
+\end_inset
+
+ is the ground position of the outer corner pixel 
+\begin_inset Formula $(0,0)$
+\end_inset
+
+,
+ in a projected coordinate system in meters,
+ and 
+\begin_inset Formula $g>0$
+\end_inset
+
+ is the ground sampling distance in meters per pixel width.
+\begin_inset Formula 
+\[
+A=\{0,\dots,W_{p}-1\}\times\{0,\dots,H_{p}-1\}
+\]
+
+\end_inset
+
+with the value of a pixel 
+\begin_inset Formula $p=(x,y)\in A$
+\end_inset
+
+ given by 
+\begin_inset Formula $ $
+\end_inset
+
+.
+ The raster is then an arrangement of values:
+\begin_inset Newline newline
+\end_inset
+
+
+\begin_inset Formula 
+\[
+M=\begin{bmatrix}\beta(0,0) & \beta(1,0) & \cdots & \beta(W_{p}-1,0)\\
+\beta(0,1) & \beta(1,1) & \cdots & \beta(W_{p}-1,1)\\
+\vdots & \vdots & \ddots & \vdots\\
+\beta(0,H_{p}-1) & \beta(1,H_{p}-1) & \cdots & \beta(W_{p}-1,H_{p}-1)
+\end{bmatrix}
+\]
+
+\end_inset
+
+the georeference 
+\end_layout
+
+\begin_layout Standard
+Each 
+\bar under
+fallen tree
+\bar default
+ 
+\begin_inset Formula $z$
+\end_inset
+
+ (or tree fragment,
+ hereafter also referred to as 'fallen tree') is one object described in three spaces.
+ The physical,
+ real-world tree can be represented by a set of points 
+\begin_inset Formula $\delta_{3,z}\subset\mathbb{R}^{3}$
+\end_inset
+
+,
+ in easting,
+ northing,
+ and height (meters) occupied by one physically connected piece of a single tree at the time of imaging.
+ The physical tree's projection onto the continuous image plane is 
+\begin_inset Formula $\delta_{2,z}=\pi(\delta_{3,z})\subset\mathbb{R}^{2}$
+\end_inset
+
+,
+ where 
+\begin_inset Formula $\pi:\mathbb{R}^{3}\rightarrow\mathbb{R}^{2}$
+\end_inset
+
+ is the projection mapping from meters to image coordinates using the raster's georeference:
+\begin_inset Formula 
+\[
+\pi(\textnormal{E},\textnormal{N},\textnormal{U})=\varphi^{-1}(\textnormal{E},\textnormal{N})=\left(\frac{\textnormal{E}-E_{0}}{g},\;\frac{N_{0}-\textnormal{N}}{g}\right)
+\]
+
+\end_inset
+
+ This image-plane-representation 
+\begin_inset Formula $\delta_{2,z}$
+\end_inset
+
+ will be called the fallen tree's 
+\begin_inset Quotes eld
+\end_inset
+
+silhouette
+\begin_inset Quotes erd
+\end_inset
+
+.
+ The silhouette is the continuous set of points inside the shape of the tree if it were the only thing in the image.
+ The pixel representation 
+\begin_inset Formula $d_{z}$
+\end_inset
+
+ is the pixel-space representation of the silhouette,
+ and consists of the pixels touched by 
+\begin_inset Formula $\delta_{2,z}$
+\end_inset
+
+.
+ With 
+\begin_inset Formula $\square(i,j)=[i,i+1)\times[j,j+1)\subset\mathbb{R}^{2}$
+\end_inset
+
+ the region of the continuous plane covered by pixel 
+\begin_inset Formula $(i,j)$
+\end_inset
+
+,
+ we can define a fallen-tree in the pixel-space of our raster as:
+\begin_inset Formula 
+\begin{align*}
+d_{z} & =\{(x,y)\in A:\square(x,y)\cap\delta_{2,z}\neq\emptyset\}
+\end{align*}
+
+\end_inset
+
+ Since a fallen tree might be obscured or covered by another fallen tree,
+ we need a way of specifying whether a point in 
+\begin_inset Formula $d_{z}$
+\end_inset
+
+ corresponds to the light reflected by tree 
+\begin_inset Formula $z$
+\end_inset
+
+.
+ Extending the COCO keypoint convention to pixels,
+ we define a function on 
+\begin_inset Formula $d_{z}$
+\end_inset
+
+ that assigns each pixel address a visibility value:
+ 
+\begin_inset Formula $v_{z}:d_{z}\rightarrow\{1,2\}$
+\end_inset
+
+
+\begin_inset Formula 
+\begin{align*}
+v_{z}(x,y)= & \begin{cases}
+2 & \textnormal{light recorded at \ensuremath{(x,y)} likely came from }z\\
+1 & \textnormal{otherwise}
+\end{cases}
+\end{align*}
+
+\end_inset
+
+this way when two trees 
+\begin_inset Formula $z$
+\end_inset
+
+ and 
+\begin_inset Formula $q$
+\end_inset
+
+ overlap at a point 
+\begin_inset Formula $p$
+\end_inset
+
+,
+ the values 
+\begin_inset Formula $v_{z}(p)=2$
+\end_inset
+
+,
+ 
+\begin_inset Formula $v_{q}(p)=1$
+\end_inset
+
+ explain that 
+\begin_inset Formula $z$
+\end_inset
+
+ overlaps 
+\begin_inset Formula $q$
+\end_inset
+
+ even though the silhouette of 
+\begin_inset Formula $q$
+\end_inset
+
+ exists at that point.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\bar under
+KITE
+\end_layout
+
+\begin_layout Standard
+The kite for tree 
+\begin_inset Formula $z$
+\end_inset
+
+ is a 
+\begin_inset Formula $2\times4$
+\end_inset
+
+ matrix whose columns are four points in the image plane:
+ 
+\begin_inset Formula 
+\[
+k_{z}=\left[\begin{array}{cccc}
+b & t & l & r\end{array}\right]=\left[\begin{array}{cccc}
+b_{x} & t_{x} & l_{x} & r_{x}\\
+b_{y} & t_{y} & l_{y} & r_{y}
+\end{array}\right]\in\mathbb{R}^{2\times4}
+\]
+
+\end_inset
+
+ where 
+\begin_inset Formula $b$
+\end_inset
+
+ is the 'base' of the fallen tree,
+ 
+\begin_inset Formula $t$
+\end_inset
+
+ is the 'tip',
+ 
+\begin_inset Formula $l$
+\end_inset
+
+ is the 'left crown',
+ and 
+\begin_inset Formula $r$
+\end_inset
+
+ is the 'right crown'.
+ The axes of the kite follow from:
+ 
+\begin_inset Formula 
+\[
+k_{z}\cdot D=\left[\begin{array}{cccc}
+b_{x} & t_{x} & l_{x} & r_{x}\\
+b_{y} & t_{y} & l_{y} & r_{y}
+\end{array}\right]\cdot\left[\begin{array}{cc}
+-1 & 0\\
+1 & 0\\
+0 & -1\\
+0 & 1
+\end{array}\right]=\left[\begin{array}{cc}
+t_{x}-b_{x} & r_{x}-l_{x}\\
+t_{y}-b_{y} & r_{y}-l_{y}
+\end{array}\right]=\left[\begin{array}{cc}
+a & c\end{array}\right]
+\]
+
+\end_inset
+
+so the columns of matrix 
+\begin_inset Formula $V_{z}=k_{z}D$
+\end_inset
+
+ correspond to the stem 
+\begin_inset Formula $a=t-b$
+\end_inset
+
+ and the crown line 
+\begin_inset Formula $c=r-l$
+\end_inset
+
+.
+ From these we can measure length,
+ crown width,
+ area,
+ and fall direction (see measurements below).
+ 
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+\bar under
+base
+\end_layout
+
+\begin_layout Standard
+The stem centerline of tree 
+\begin_inset Formula $z$
+\end_inset
+
+ is a continuous curve 
+\begin_inset Formula $\gamma_{z}:[0,1]\rightarrow\delta_{3,z}$
+\end_inset
+
+ that follows the middle of the main stem,
+ with 
+\begin_inset Formula $\gamma_{z}(0)$
+\end_inset
+
+ at the end that was nearest the roots when the tree stood.
+ The base is the projection of that end:
+\begin_inset Formula 
+\[
+b=\pi(\gamma_{z}(0))
+\]
+
+\end_inset
+
+For an uprooted tree,
+ 
+\begin_inset Formula $b$
+\end_inset
+
+ is where the stem meets the roots.
+ For a fragment,
+ 
+\begin_inset Formula $b$
+\end_inset
+
+ is the broken end that was nearest the roots.
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+\bar under
+tip
+\end_layout
+
+\begin_layout Standard
+The tip is the projection of the opposite end of the main stem:
+\begin_inset Formula 
+\[
+t=\pi(\gamma_{z}(1))
+\]
+
+\end_inset
+
+The tip is the end of the stem,
+ not the farthest branch or the farthest point of the crown.
+ Base and tip exist to define the axis 
+\begin_inset Formula $a=t-b$
+\end_inset
+
+ used to infer fall direction.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+\bar under
+crown
+\end_layout
+
+\begin_layout Standard
+The crown silhouette 
+\begin_inset Formula $\kappa_{z}\subseteq\delta_{2,z}$
+\end_inset
+
+ is the projection of the branches and foliage of 
+\begin_inset Formula $z$
+\end_inset
+
+.
+ It excludes the roots and the bare stem.
+ For a point 
+\begin_inset Formula $p=(x,y)$
+\end_inset
+
+ in the image plane,
+ the signed distance from the line through 
+\begin_inset Formula $b$
+\end_inset
+
+ and 
+\begin_inset Formula $t$
+\end_inset
+
+ is
+\begin_inset Formula 
+\[
+s_{z}(p)=\frac{a_{y}(x-b_{x})-a_{x}(y-b_{y})}{\lVert a\rVert}
+\]
+
+\end_inset
+
+Since 
+\begin_inset Formula $y$
+\end_inset
+
+ increases downward in the image,
+ 
+\begin_inset Formula $s_{z}(p)>0$
+\end_inset
+
+ when 
+\begin_inset Formula $p$
+\end_inset
+
+ is left of the line for an observer facing from 
+\begin_inset Formula $b$
+\end_inset
+
+ to 
+\begin_inset Formula $t$
+\end_inset
+
+.
+ The left and right crown points are the extremes of 
+\begin_inset Formula $s_{z}$
+\end_inset
+
+ over the crown silhouette:
+\begin_inset Formula 
+\[
+l=\arg\max_{p\in\kappa_{z}}s_{z}(p),\qquad r=\arg\min_{p\in\kappa_{z}}s_{z}(p)
+\]
+
+\end_inset
+
+No sign condition is placed on 
+\begin_inset Formula $s_{z}(l)$
+\end_inset
+
+ or 
+\begin_inset Formula $s_{z}(r)$
+\end_inset
+
+:
+ left and right mean leftmost and rightmost,
+ not left of the line and right of the line.
+ If the whole crown lies on one side of the line,
+ 
+\begin_inset Formula $s_{z}(l)$
+\end_inset
+
+ and 
+\begin_inset Formula $s_{z}(r)$
+\end_inset
+
+ have the same sign.
+ The two points are independent:
+ they need not be opposite each other,
+ and either may lie beyond the tip.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+\bar under
+measurements
+\end_layout
+
+\begin_layout Standard
+All measurements are in pixel widths.
+ With 
+\begin_inset Formula $\det(V_{z})=a_{x}c_{y}-a_{y}c_{x}$
+\end_inset
+
+:
+\begin_inset Formula 
+\begin{align*}
+h_{z} & =\lVert a\rVert &  & \textnormal{length (stem length seen from above)}\\
+w_{z} & =\frac{\det(V_{z})}{h_{z}}=s_{z}(l)-s_{z}(r) &  & \textnormal{crown width}\\
+\textnormal{area}_{z} & =\frac{\det(V_{z})}{2} &  & \textnormal{kite area}\\
+u_{z} & =\frac{a}{h_{z}} &  & \textnormal{fall direction}\\
+\theta_{z} & =\textnormal{atan2}(a_{x},-a_{y}) &  & \textnormal{bearing on a north-up raster}
+\end{align*}
+
+\end_inset
+
+The crown width 
+\begin_inset Formula $w_{z}$
+\end_inset
+
+ is the extent of the crown perpendicular to the stem line,
+ not the distance 
+\begin_inset Formula $\lVert r-l\rVert$
+\end_inset
+
+.
+ 
+\begin_inset Formula $\det(V_{z})>0$
+\end_inset
+
+ exactly when 
+\begin_inset Formula $s_{z}(l)>s_{z}(r)$
+\end_inset
+
+,
+ which holds for every crown with nonzero width.
+ The quadrilateral 
+\begin_inset Formula $b,l,t,r$
+\end_inset
+
+ may be concave when both crown points lie on one side of the line;
+ 
+\begin_inset Formula $\det(V_{z})/2$
+\end_inset
+
+ is its signed area in every case.
+\end_layout
+
+\end_body
+\end_document
