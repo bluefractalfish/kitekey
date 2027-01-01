@@ -1,0 +1,243 @@
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\use_default_options true
+\maintain_unincluded_children no
+\language american
+\language_package default
+\inputencoding utf8
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement class
+\float_alignment class
+\paperfontsize default
+\use_hyperref false
+\papersize default
+\use_geometry false
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification default
+\crossref_package refstyle
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\backgroundcolor none
+\fontcolor none
+\notefontcolor lightgray
+\boxbgcolor red
+\table_border_color default
+\table_odd_row_color default
+\table_even_row_color default
+\table_alt_row_colors_start 1
+\index Index
+\shortcut idx
+\color #83a598
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content true
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\docbook_mathml_version 0
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+THE NEED FOR BETTER NATURAL DAMAGE INDICATORS 
+\end_layout
+
+\begin_layout Standard
+[prop.
+ A:
+ the existing rating methods give priortiy to structures]
+\end_layout
+
+\begin_layout Standard
+The EF scale assigns a rating based off the worst damage observed to its damage indicators.
+ These indicators are primarly structural,
+ with fields and forests providing little to rate,
+ especially for winds at the highest rate of speed.
+ 26/28 of the damage indicators are buildings,
+ towers,
+ or poles while only two are trees:
+ damage to hardwood and softwood.
+ (McDonald and Mehita,
+ 06).
+ These indicators not only lack the kind of specificity and articulation as anthropogenic proxies,
+ they saturate at unrealistically low ratings:
+ expected winds for uprooting and trunk snapping all fall well within EF1 windspeeds,
+ with debarking reaching EF3 for hardwood.
+ Therefor any intensity of wind within a forested area will result in at most an EF3 evaluation,
+ with fallen/uprooted stands only supporting EF1 regardless of the true windspeeds.
+ In practive,
+ tree-based ratings top out near EF2 (Kunkel et al.
+ 2009).
+ 
+\end_layout
+
+\begin_layout Standard
+The deficiencies of the EF scale produce systematically lower-bounds for rural areas,
+ so climatologists,
+ risk estimates,
+ and wind-field stutiend built upon EF ratings inherit the bias towards structural damage will necessarily lose information about rural damage-paths.
+ The other systematic weakness of the EF scale when applied to rural damage indicators is its ignoring of wind information other than maximum speed:
+ fall direction,
+ tree failure modes,
+ and spatial patterns of tree fall:
+ all of which carry importan wind information.
+ 
+\end_layout
+
+\begin_layout Standard
+[prop.
+ B:
+ many tornados occur outside structure-containing areas] 
+\end_layout
+
+\begin_layout Standard
+[con.
+ AB:
+ existing measurment systems are ill equipped to properly evaluate tornado damage in non-anthropogenic areas,
+ resulting in systematically underestimaing rural tornado intensity]
+\end_layout
+
+\begin_layout Standard
+INTRODUCTION 
+\end_layout
+
+\begin_layout Standard
+An established method for calculating windspeeds in non-anthropogenic areas is treefall-pattern inversion:
+ fit a vortex model (rankine-type core,
+ radial inflow,
+ translation) to observed fall-vectors (Holland et al.
+ 2006,
+ Beck and Dotzek 2010,
+ Karstens et al.
+ 2013,
+ Lombardo et al.
+ 2015,
+ Rhee and Lombardo 2018)
+\end_layout
+
+\begin_layout Standard
+Each large,
+ wind-fallen tree records local wind direction at the time of failure.
+ Its size,
+ species,
+ and failure mode can provide a lower bound on wind speed at the time of failure.
+ Together,
+ the fall-direction,
+ size,
+ filure mode,
+ and species can produce a vector of wind speed and direction at the time of failure (Nasim,
+ Wood,
+ 2026).
+\end_layout
+
+\begin_layout Standard
+The convergence,
+ cross-track assymmetry,
+ and swath width of the resultant vector field provides constraints for vortex parameters,
+ including tangential/radial ratio,
+ translation speed,
+ potential core radius,
+ and near-surface peak wind (Karstens et al.
+ 2013).
+ 
+\end_layout
+
+\begin_layout Standard
+While inversion solves many of the aformentioned problems it suffers from a manual scaling bottleneck:
+ the thousands of directed,
+ per-tree,
+ per-track vectors needed for this method is slow and labor intensive.
+ 
+\end_layout
+
+\begin_layout Standard
+Automated treefall detection already exists and some if it estimates fall direction (Rhee Et al.
+ 2021,
+ Butt et al.
+ 2024,
+ Nasimi and Wood 2021,
+ 2026),
+ but here we contribute a new method for automated treefall detection,
+ one which solves both the detection of fallen trees and fall-direction as well as other per-tree metrics including crown width,
+ height of broken target,
+ and morphology.
+ Existing methods for solving this problem includes but is not limited to segmentation (Rhee et al.
+ 2021,
+ Butt,
+ Nasimi and Wood,
+ Reder),
+ damage mapping and individual tree detection (Olmo,
+ Araujo,
+ Osio,
+ Reder),
+ and geometric solutions including 2 point vectors,
+ oriented bounding boxes,
+ and others.
+ TO THE BEST OF OUR KNOWLEDGE,
+ NOBODY HAS USED A KITE-BASED KEYPOINT MODEL.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\end_body
+\end_document

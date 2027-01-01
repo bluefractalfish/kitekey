@@ -306,7 +306,7 @@ where
 \begin_inset Formula $g>0$
 \end_inset
 
- is the ground sampling distance in meters per pixel width.
+ is the ground sampling distance per pixel width.
 \begin_inset Formula 
 \[
 A=\{0,\dots,W_{p}-1\}\times\{0,\dots,H_{p}-1\}
@@ -339,39 +339,50 @@ M=\begin{bmatrix}\beta(0,0) & \beta(1,0) & \cdots & \beta(W_{p}-1,0)\\
 
 \end_inset
 
-the georeference 
+We will assume that a raster is north-oriented,
+ so the first row corresponds to the northmost edge.
+ 
 \end_layout
 
 \begin_layout Standard
 Each 
+\series bold
 \bar under
 fallen tree
 \bar default
  
+\series default
+
 \begin_inset Formula $z$
 \end_inset
 
  (or tree fragment,
  hereafter also referred to as 'fallen tree') is one object described in three spaces.
  The physical,
- real-world tree can be represented by a set of points 
-\begin_inset Formula $\delta_{3,z}\subset\mathbb{R}^{3}$
+ real-world tree can be represented by a set of path-connected points 
+\begin_inset Formula $D_{z}\subset\mathbb{R}^{3}$
 \end_inset
 
 ,
  in easting,
  northing,
- and height (meters) occupied by one physically connected piece of a single tree at the time of imaging.
+ and height (meters) occupied by a physically connected piece of a single tree at the time of imaging.
  The physical tree's projection onto the continuous image plane is 
-\begin_inset Formula $\delta_{2,z}=\pi(\delta_{3,z})\subset\mathbb{R}^{2}$
+\begin_inset Formula $\sigma{}_{z}=\pi(D_{z})\subset\mathbb{R}^{2}$
 \end_inset
 
-,
- where 
+.
+ The projection 
 \begin_inset Formula $\pi:\mathbb{R}^{3}\rightarrow\mathbb{R}^{2}$
 \end_inset
 
- is the projection mapping from meters to image coordinates using the raster's georeference:
+ maps ground coordinates in the raster's coordinate system to image coordinates in units of pixel widths,
+ so a point in 
+\begin_inset Formula $\sigma_{z}$
+\end_inset
+
+ may fall anywhere within a pixel:
+ 
 \begin_inset Formula 
 \[
 \pi(\textnormal{E},\textnormal{N},\textnormal{U})=\varphi^{-1}(\textnormal{E},\textnormal{N})=\left(\frac{\textnormal{E}-E_{0}}{g},\;\frac{N_{0}-\textnormal{N}}{g}\right)
@@ -379,11 +390,11 @@ fallen tree
 
 \end_inset
 
- This image-plane-representation 
-\begin_inset Formula $\delta_{2,z}$
+ 
+\begin_inset Formula $\sigma_{z}=\pi(D_{z})$
 \end_inset
 
- will be called the fallen tree's 
+ is the 
 \begin_inset Quotes eld
 \end_inset
 
@@ -391,15 +402,28 @@ silhouette
 \begin_inset Quotes erd
 \end_inset
 
-.
- The silhouette is the continuous set of points inside the shape of the tree if it were the only thing in the image.
- The pixel representation 
+ of tree 
+\begin_inset Formula $z$
+\end_inset
+
+:
+ its projection into the continuous image plane at a sub-pixel resolution.
+ Since 
+\begin_inset Formula $\pi$
+\end_inset
+
+ is continous,
+ the silhouette is a path-connected set of points inside the shape of the tree if it were the only thing in the image.
+ 
+\end_layout
+
+\begin_layout Standard
+The pixel representation 
 \begin_inset Formula $d_{z}$
 \end_inset
 
- is the pixel-space representation of the silhouette,
- and consists of the pixels touched by 
-\begin_inset Formula $\delta_{2,z}$
+ is the set of 8-connected pixels touched by 
+\begin_inset Formula $\sigma_{z}$
 \end_inset
 
 .
@@ -407,12 +431,16 @@ silhouette
 \begin_inset Formula $\square(i,j)=[i,i+1)\times[j,j+1)\subset\mathbb{R}^{2}$
 \end_inset
 
- the region of the continuous plane covered by pixel 
+ the real-valued-unit-square covered by pixel 
 \begin_inset Formula $(i,j)$
 \end_inset
 
 ,
- we can define a fallen-tree in the pixel-space of our raster as:
+ 
+\series bold
+a fallen-tree in the pixel-space of our raster as
+\series default
+:
 \begin_inset Formula 
 \begin{align*}
 d_{z} & =\{(x,y)\in A:\square(x,y)\cap\delta_{2,z}\neq\emptyset\}
@@ -490,13 +518,11 @@ this way when two trees
 \end_layout
 
 \begin_layout Standard
-
+The 
 \bar under
-KITE
-\end_layout
-
-\begin_layout Standard
-The kite for tree 
+kite
+\bar default
+ for tree 
 \begin_inset Formula $z$
 \end_inset
 
@@ -508,7 +534,7 @@ The kite for tree
  
 \begin_inset Formula 
 \[
-k_{z}=\left[\begin{array}{cccc}
+K_{z}=\left[\begin{array}{cccc}
 b & t & l & r\end{array}\right]=\left[\begin{array}{cccc}
 b_{x} & t_{x} & l_{x} & r_{x}\\
 b_{y} & t_{y} & l_{y} & r_{y}
@@ -517,31 +543,40 @@ b_{y} & t_{y} & l_{y} & r_{y}
 
 \end_inset
 
- where 
-\begin_inset Formula $b$
+ such that each point corresponds to a different landmark on 
+\begin_inset Formula $z$
 \end_inset
 
- is the 'base' of the fallen tree,
+.
+ The 'base' of the tree corresponds to kitepoint 
+\begin_inset Formula $b_{z}$
+\end_inset
+
+,
  
-\begin_inset Formula $t$
+\begin_inset Formula $t_{z}$
 \end_inset
 
- is the 'tip',
+ is the 'tip' of the tree,
  
-\begin_inset Formula $l$
+\begin_inset Formula $l_{z}$
 \end_inset
 
- is the 'left crown',
+ is its 'left crown',
  and 
-\begin_inset Formula $r$
+\begin_inset Formula $r_{z}$
 \end_inset
 
  is the 'right crown'.
- The axes of the kite follow from:
+ 
+\end_layout
+
+\begin_layout Standard
+The axes of the kite follow from:
  
 \begin_inset Formula 
 \[
-k_{z}\cdot D=\left[\begin{array}{cccc}
+K\cdot I=\left[\begin{array}{cccc}
 b_{x} & t_{x} & l_{x} & r_{x}\\
 b_{y} & t_{y} & l_{y} & r_{y}
 \end{array}\right]\cdot\left[\begin{array}{cc}
@@ -553,256 +588,181 @@ b_{y} & t_{y} & l_{y} & r_{y}
 t_{x}-b_{x} & r_{x}-l_{x}\\
 t_{y}-b_{y} & r_{y}-l_{y}
 \end{array}\right]=\left[\begin{array}{cc}
-a & c\end{array}\right]
+\vec{a} & \vec{c}\end{array}\right]
 \]
 
 \end_inset
 
 so the columns of matrix 
-\begin_inset Formula $V_{z}=k_{z}D$
+\begin_inset Formula $V_{z}=K_{z}I$
 \end_inset
 
  correspond to the stem 
-\begin_inset Formula $a=t-b$
+\begin_inset Formula $\vec{a_{z}}=\vec{t}-\vec{b}$
 \end_inset
 
  and the crown line 
-\begin_inset Formula $c=r-l$
+\begin_inset Formula $\vec{c}_{z}=\vec{r}-\vec{l}$
 \end_inset
 
 .
  From these we can measure length,
  crown width,
  area,
- and fall direction (see measurements below).
+ and fall direction.
  
 \end_layout
 
 \begin_layout Standard
-
-\series bold
-\bar under
-base
-\end_layout
-
-\begin_layout Standard
-The stem centerline of tree 
-\begin_inset Formula $z$
+The subset 
+\begin_inset Formula $\alpha_{z}\subseteq D_{z}$
 \end_inset
 
- is a continuous curve 
-\begin_inset Formula $\gamma_{z}:[0,1]\rightarrow\delta_{3,z}$
+ is the 'stem' of the tree,
+ or the material which connected the highest point of the tree to the ground,
+ and excludes the foliage and branches.
+ Let 
+\begin_inset Formula $\eta(x)$
 \end_inset
 
- that follows the middle of the main stem,
- with 
-\begin_inset Formula $\gamma_{z}(0)$
+ be the standing height at which the material at point 
+\begin_inset Formula $x$
 \end_inset
 
- at the end that was nearest the roots when the tree stood.
- The base is the projection of that end:
-\begin_inset Formula 
-\[
-b=\pi(\gamma_{z}(0))
-\]
-
+ stood before the tree fell (starting at the bottom of the rootplate).
+ The centerline of the stem is an injective curve 
+\begin_inset Formula $\gamma:[1,0]\rightarrow\alpha_{z}$
 \end_inset
 
-For an uprooted tree,
- 
-\begin_inset Formula $b$
+ running end-to-end through the middle of the stem cross-section,
+ oriented such that 
+\begin_inset Formula $\eta(\gamma(0))$
 \end_inset
 
- is where the stem meets the roots.
- For a fragment,
- 
-\begin_inset Formula $b$
+ is the smallest value (precisely corresponding to the point 
+\begin_inset Quotes eld
 \end_inset
 
- is the broken end that was nearest the roots.
-\end_layout
-
-\begin_layout Standard
-
-\series bold
-\bar under
-tip
-\end_layout
-
-\begin_layout Standard
-The tip is the projection of the opposite end of the main stem:
-\begin_inset Formula 
-\[
-t=\pi(\gamma_{z}(1))
-\]
-
+nearest the roots
+\begin_inset Quotes erd
 \end_inset
 
-The tip is the end of the stem,
- not the farthest branch or the farthest point of the crown.
- Base and tip exist to define the axis 
-\begin_inset Formula $a=t-b$
+) and the point 
+\begin_inset Formula $\eta(\gamma(1))$
 \end_inset
 
- used to infer fall direction.
- 
-\end_layout
-
-\begin_layout Standard
-
-\series bold
-\bar under
-crown
-\end_layout
-
-\begin_layout Standard
-The crown silhouette 
-\begin_inset Formula $\kappa_{z}\subseteq\delta_{2,z}$
-\end_inset
-
- is the projection of the branches and foliage of 
-\begin_inset Formula $z$
+ is the greatest (corresponding to the top of the stem),
+ with the condition that 
+\begin_inset Formula $\eta(\gamma(0))\neq\eta(\gamma(1))$
 \end_inset
 
 .
- It excludes the roots and the bare stem.
- For a point 
+ It follows that 
+\begin_inset Formula $b_{z}=\pi(\gamma_{z}(0))$
+\end_inset
+
+ and 
+\begin_inset Formula $t_{z}=\pi(\gamma_{z}(1))$
+\end_inset
+
+.
+ [define base and tip for edge cases:
+ snaps,
+ crown breaks,
+ etc]
+\end_layout
+
+\begin_layout Standard
+The subset 
+\begin_inset Formula $\kappa_{z}=D/\alpha_{z}$
+\end_inset
+
+ corresponds to the tree's crown,
+ or whatever remains of its branches and foliage.
+ The crown-sillhouette 
+\begin_inset Formula $\kappa_{z}=\pi(D_{z}/\alpha_{z})$
+\end_inset
+
+ is compact (closed and bounded) when 
+\begin_inset Formula $\kappa_{z}$
+\end_inset
+
+ is,
+ so the extremes below exist.
+ 
+\end_layout
+
+\begin_layout Standard
+For a point 
 \begin_inset Formula $p=(x,y)$
 \end_inset
 
  in the image plane,
- the signed distance from the line through 
-\begin_inset Formula $b$
+ with 
+\begin_inset Formula $\vec{a}_{z}$
 \end_inset
 
- and 
-\begin_inset Formula $t$
-\end_inset
-
- is
-\begin_inset Formula 
-\[
-s_{z}(p)=\frac{a_{y}(x-b_{x})-a_{x}(y-b_{y})}{\lVert a\rVert}
-\]
-
-\end_inset
-
-Since 
-\begin_inset Formula $y$
-\end_inset
-
- increases downward in the image,
- 
-\begin_inset Formula $s_{z}(p)>0$
-\end_inset
-
- when 
-\begin_inset Formula $p$
-\end_inset
-
- is left of the line for an observer facing from 
-\begin_inset Formula $b$
-\end_inset
-
- to 
-\begin_inset Formula $t$
-\end_inset
-
-.
- The left and right crown points are the extremes of 
-\begin_inset Formula $s_{z}$
-\end_inset
-
- over the crown silhouette:
-\begin_inset Formula 
-\[
-l=\arg\max_{p\in\kappa_{z}}s_{z}(p),\qquad r=\arg\min_{p\in\kappa_{z}}s_{z}(p)
-\]
-
-\end_inset
-
-No sign condition is placed on 
-\begin_inset Formula $s_{z}(l)$
-\end_inset
-
- or 
-\begin_inset Formula $s_{z}(r)$
-\end_inset
-
-:
- left and right mean leftmost and rightmost,
- not left of the line and right of the line.
- If the whole crown lies on one side of the line,
- 
-\begin_inset Formula $s_{z}(l)$
-\end_inset
-
- and 
-\begin_inset Formula $s_{z}(r)$
-\end_inset
-
- have the same sign.
- The two points are independent:
- they need not be opposite each other,
- and either may lie beyond the tip.
- 
-\end_layout
-
-\begin_layout Standard
-
-\series bold
-\bar under
-measurements
-\end_layout
-
-\begin_layout Standard
-All measurements are in pixel widths.
- With 
-\begin_inset Formula $\det(V_{z})=a_{x}c_{y}-a_{y}c_{x}$
-\end_inset
-
-:
-\begin_inset Formula 
-\begin{align*}
-h_{z} & =\lVert a\rVert &  & \textnormal{length (stem length seen from above)}\\
-w_{z} & =\frac{\det(V_{z})}{h_{z}}=s_{z}(l)-s_{z}(r) &  & \textnormal{crown width}\\
-\textnormal{area}_{z} & =\frac{\det(V_{z})}{2} &  & \textnormal{kite area}\\
-u_{z} & =\frac{a}{h_{z}} &  & \textnormal{fall direction}\\
-\theta_{z} & =\textnormal{atan2}(a_{x},-a_{y}) &  & \textnormal{bearing on a north-up raster}
-\end{align*}
-
-\end_inset
-
-The crown width 
-\begin_inset Formula $w_{z}$
-\end_inset
-
- is the extent of the crown perpendicular to the stem line,
- not the distance 
-\begin_inset Formula $\lVert r-l\rVert$
-\end_inset
-
-.
- 
-\begin_inset Formula $\det(V_{z})>0$
-\end_inset
-
- exactly when 
-\begin_inset Formula $s_{z}(l)>s_{z}(r)$
+ the vector displacement from the base to the tip of tree 
+\begin_inset Formula $z$
 \end_inset
 
 ,
- which holds for every crown with nonzero width.
- The quadrilateral 
-\begin_inset Formula $b,l,t,r$
-\end_inset
-
- may be concave when both crown points lie on one side of the line;
  
-\begin_inset Formula $\det(V_{z})/2$
+\begin_inset Formula $s_{z}(p)=\frac{[a_{y}(x-b_{x})-a_{x}(y-b_{y})]}{\|a\|}$
 \end_inset
 
- is its signed area in every case.
+ is the signed distance of 
+\begin_inset Formula $p$
+\end_inset
+
+ from 
+\begin_inset Formula $\vec{a}$
+\end_inset
+
+.
+ A point 
+\begin_inset Formula $p$
+\end_inset
+
+ is left of the axis if 
+\begin_inset Formula $s_{z}(p)>0$
+\end_inset
+
+,
+ right if 
+\begin_inset Formula $s_{z}(p)<0$
+\end_inset
+
+,
+ and on it if 
+\begin_inset Formula $s_{z}(p)=0$
+\end_inset
+
+.
+ The two crown-points of a kite 
+\begin_inset Formula $K_{z}$
+\end_inset
+
+ are then:
+\begin_inset Formula 
+\[
+l_{z}=\arg\max_{p\in\kappa_{z}}s_{z}(p)\qquad r_{z}=\arg\min_{p\in\kappa_{z}}s_{z}(p)
+\]
+
+\end_inset
+
+These definitions do not require that the crown points are on oposing sides of the axis.
+ [ties,
+ empty crown,
+ one sided crown,
+ visibility condition,
+ points beyond the tip,
+ annotation vs definition,
+ what does width mean?]
+\end_layout
+
+\begin_layout Standard
+
 \end_layout
 
 \end_body
